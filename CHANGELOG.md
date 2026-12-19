@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.4 - 2026-12-19
+
+- Updated the figure scripts to write publication-size PNGs at 2126 px wide
+  and 300 dpi: Figure 1 flow diagram, Figure 2 competing-risk cumulative
+  incidence, Figure 3 forest plot and Figure S1 subgroup forest plot.
+- Reflowed Figure 1, Figure 3 and Figure S1 with larger labels so that all
+  text is at least 8 pt at 180 mm print width; Figure 2 uses >= 10 pt text.
+- Adjusted the Additional file 3 placement aspect ratio for Figure S1 and
+  synced the submission figures without changing any figure data.
+
 ## v1.3 - 2026-12-19
 
 - Added a negative-control outcome (first-day minimum glucose below 70 mg/dL)

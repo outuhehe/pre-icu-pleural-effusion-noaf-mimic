@@ -1,5 +1,6 @@
 # make_noaf_forest.R
-# Grouped forest plot for NOAF models (Figure 3). Base R graphics; cross-platform.
+# Publication-size grouped forest plot for NOAF models (Figure 3).
+# Canvas: 180 mm at 300 dpi = 2126 px wide. All text >= 8 pt.
 # ASCII only.
 
 PROJ <- Sys.getenv("MIMIC_PROJ", unset = getwd())
@@ -49,67 +50,67 @@ items <- list(
   list(type = "row", label = "Adjusted model", r = get_row(eicu, "adjusted"))
 )
 
-w <- 2000; h <- 1860
+W <- 2126; H <- 1880; RES <- 300
 out <- file.path(out_dir, "cxr_noaf_forest.png")
 if (capabilities("cairo")) {
-  png(out, width = w, height = h, res = 72, type = "cairo")
+  png(out, width = W, height = H, res = RES, type = "cairo", bg = "white")
 } else {
-  png(out, width = w, height = h, res = 72)
+  png(out, width = W, height = H, res = RES, bg = "white")
 }
-par(mar = c(0, 0, 0, 0))
-plot(0, 0, type = "n", xlim = c(0, w), ylim = c(h, 0), axes = FALSE, xlab = "", ylab = "", xaxs = "i", yaxs = "i")
+par(mar = c(0, 0, 0, 0), family = "sans")
+plot(0, 0, type = "n", xlim = c(0, W), ylim = c(H, 0), axes = FALSE,
+     xlab = "", ylab = "", xaxs = "i", yaxs = "i")
 
-leftX <- 40; leftW <- 730
-x0 <- 800; x1 <- 1480
-orX <- 1535; orW <- 430
-top <- 95
-y <- top
+leftX <- 50; labelX <- 100
+x0 <- 830; x1 <- 1520
+orX <- 1545; orW <- 390
+top <- 115
 minVal <- 0.7; maxVal <- 3.5
 logMin <- log(minVal); logMax <- log(maxVal)
 map_x <- function(v) x0 + ((log(v) - logMin) / (logMax - logMin)) * (x1 - x0)
 
-text(x = leftX, y = 70, "Analysis", adj = c(0, 0.5), cex = 27 / 12, font = 2)
-text(x = orX + orW / 2, y = 70, "OR (95% CI)", adj = c(0.5, 0.5), cex = 27 / 12, font = 2)
+text(leftX, 74, "Analysis", adj = c(0, 0.5), cex = 9.0 / 12, font = 2)
+text(orX + orW / 2, 74, "OR (95% CI)", adj = c(0.5, 0.5), cex = 9.0 / 12, font = 2)
 
+y <- top
 for (it in items) {
   if (it$type == "group") {
     y <- y + 58
-    text(leftX, y - 20, it$text, adj = c(0, 0.5), cex = 27 / 12, font = 2)
-    segments(leftX, y + 8, w - 40, y + 8, col = "gray60", lwd = 2)
-    y <- y + 10
+    text(leftX, y, it$text, adj = c(0, 0.5), cex = 9.2 / 12, font = 2)
+    segments(leftX, y + 16, W - 55, y + 16, col = "gray60", lwd = 1.5)
+    y <- y + 18
   } else if (it$type == "sub") {
-    y <- y + 50
-    text(leftX + 25, y - 16, it$text, adj = c(0, 0.5), cex = 25 / 12, font = 2)
-    y <- y + 2
+    y <- y + 60
+    text(leftX + 25, y, it$text, adj = c(0, 0.5), cex = 8.9 / 12, font = 2)
   } else {
     y <- y + 64
-    yy <- y - 30
     r <- it$r
     orv <- as.numeric(r$OR); lcl <- as.numeric(r$LCL); ucl <- as.numeric(r$UCL)
-    text(leftX + 55, yy, it$label, adj = c(0, 0.5), cex = 26 / 12, font = 1)
+    text(labelX, y, it$label, adj = c(0, 0.5), cex = 8.7 / 12, font = 1)
     xl <- map_x(lcl); xu <- map_x(ucl); xp <- map_x(orv)
-    segments(xl, yy, xu, yy, lwd = 2)
-    segments(xl, yy - 8, xl, yy + 8, lwd = 2)
-    segments(xu, yy - 8, xu, yy + 8, lwd = 2)
-    rect(xp - 7, yy - 7, xp + 7, yy + 7, col = "black", border = "black")
+    segments(xl, y, xu, y, lwd = 1.6)
+    segments(xl, y - 9, xl, y + 9, lwd = 1.6)
+    segments(xu, y - 9, xu, y + 9, lwd = 1.6)
+    rect(xp - 7, y - 7, xp + 7, y + 7, col = "black", border = "black")
     txt <- sprintf("%.3f (%.3f-%.3f)", orv, lcl, ucl)
-    text(orX + orW / 2, yy, txt, adj = c(0.5, 0.5), cex = 26 / 12)
+    text(orX + orW / 2, y, txt, adj = c(0.5, 0.5), cex = 8.8 / 12)
   }
 }
 
-yAxis <- y + 38
+yAxis <- y + 42
 refX <- map_x(1.0)
-segments(refX, top + 45, refX, yAxis, col = "gray50", lwd = 2, lty = 2)
-segments(x0, yAxis, x1, yAxis, lwd = 3)
+segments(refX, 100, refX, yAxis, col = "gray50", lwd = 1.4, lty = 2)
+segments(x0, yAxis, x1, yAxis, lwd = 2)
 ticks <- c(0.7, 0.8, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 3.5)
 for (t in ticks) {
   xt <- map_x(t)
-  segments(xt, yAxis, xt, yAxis + 8, lwd = 2)
+  segments(xt, yAxis, xt, yAxis + 9, lwd = 1.5)
   tickText <- if (t == 1.0) "1.0" else format(t, digits = 3, trim = TRUE)
-  text(xt, yAxis + 27, tickText, adj = c(0.5, 0.5), cex = 22 / 12)
+  text(xt, yAxis + 32, tickText, adj = c(0.5, 0.5), cex = 8.4 / 12)
 }
-text((x0 + x1) / 2, yAxis + 96, "Odds ratio (log scale)", adj = c(0.5, 0.5), cex = 22 / 12)
-text(x0 - 10, yAxis + 58, "Lower odds of NOAF", adj = c(0, 0.5), cex = 22 / 12)
-text(x1, yAxis + 58, "Higher odds of NOAF", adj = c(1, 0.5), cex = 22 / 12)
+text((x0 + x1) / 2, yAxis + 104, "Odds ratio (log scale)", adj = c(0.5, 0.5), cex = 8.5 / 12)
+text(x0 - 10, yAxis + 64, "Lower odds of NOAF", adj = c(0, 0.5), cex = 8.5 / 12)
+text(x1, yAxis + 64, "Higher odds of NOAF", adj = c(1, 0.5), cex = 8.5 / 12)
 dev.off()
 cat("Wrote", out, "\n")
+

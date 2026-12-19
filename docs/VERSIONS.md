@@ -13,6 +13,6 @@
 - Preflight mode: code/run_noaf_all.py --preflight checks tools, DuckDB, local data files and the optional derived-concept fingerprint without modifying data; the same checks run automatically before a full run
 - Negative-control outcome: first-day minimum glucose below 70 mg/dL (code/sql/219_noaf_negative_control.sql, code/R/209_noaf_negative_control.R)
 - eICU-CRD hospital description and sensitivity excluding the largest hospital (code/R/210_eicu_hospital_sens.R)
-- Figures 1, 3 and Figure S1: base R graphics in code/figures/make_noaf_*.R (no System.Drawing and no extra R packages)
+- Figures 1-3 and Figure S1: 2126 px wide at 300 dpi, with text sized for >= 8 pt at 180 mm width; Figure 1, Figure 3 and Figure S1 use base R graphics in code/figures/, and Figure 2 uses ggplot2, gridExtra and cmprsk in code/R/204_noaf_fig3_cif.R
 
 The R session record is in docs/session_info.txt. On another computer, the runner auto-detects Rscript and Python from PATH and common install folders and reads local Parquet/CSV files through in-process DuckDB; R package version differences can change last digits beyond the 1e-9 tolerance check, but all 28 aggregate expected CSV files must pass code/tools/helpers/verify_expected_outputs.py. Row-level intermediate CSVs are generated locally under out/ and are not redistributed.

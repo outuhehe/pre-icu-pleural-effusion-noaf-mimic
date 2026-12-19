@@ -1,5 +1,6 @@
 # 204_noaf_fig3_cif.R
-# Competing-risk cumulative incidence of NOAF by CT-reported pleural effusion.
+# Publication-size competing-risk CIF figure for the NOAF cohort.
+# Canvas: 180 mm at 300 dpi = 2126 px wide. All text >= 8 pt.
 # ASCII only.
 
 PROJ <- Sys.getenv("MIMIC_PROJ", unset = getwd())
@@ -69,7 +70,7 @@ p_lab <- if (gray_p < 0.001) "Gray's test P < 0.001" else paste0("Gray's test P 
 risk$hjust <- ifelse(risk$time == 0, 0, ifelse(risk$time == 14, 1, 0.5))
 
 p1 <- ggplot(curves, aes(x = time, y = est * 100, linetype = group)) +
-  geom_step(aes(linetype = group), linewidth = 0.9, color = "black") +
+  geom_step(aes(linetype = group), linewidth = 0.8, color = "black") +
   scale_linetype_manual(values = c("No effusion" = "dashed",
                                    "Effusion" = "solid")) +
   scale_x_continuous(limits = c(0, 14), breaks = c(0, 2, 7, 14),
@@ -80,40 +81,46 @@ p1 <- ggplot(curves, aes(x = time, y = est * 100, linetype = group)) +
   labs(x = "Days since ICU admission",
        y = "Cumulative incidence of NOAF (%)",
        linetype = NULL) +
-  annotate("text", x = 0.2, y = 28.7, label = p_lab, hjust = 0, size = 4.2) +
-  theme_classic(base_size = 14) +
+  annotate("text", x = 0.2, y = 28.7, label = p_lab, hjust = 0, size = 3.8) +
+  theme_classic(base_size = 12) +
   theme(
     legend.position = "bottom",
     legend.direction = "horizontal",
-    legend.box.margin = margin(t = 2, r = 0, b = 0, l = 0),
-    legend.key.width = unit(1.5, "cm"),
-    axis.text = element_text(color = "black"),
-    plot.margin = margin(10, 28, 2, 12)
+    legend.key.width = unit(1.4, "cm"),
+    legend.box.margin = margin(t = 3, r = 0, b = 0, l = 0),
+    axis.text = element_text(color = "black", size = 10),
+    axis.title = element_text(color = "black", size = 12),
+    legend.text = element_text(color = "black", size = 10),
+    plot.margin = margin(12, 26, 4, 12)
   )
 
 p2 <- ggplot(risk, aes(x = time, y = group_label, label = n)) +
-  geom_text(aes(hjust = hjust), size = 3.8, color = "black") +
+  geom_text(aes(hjust = hjust), size = 3.6, color = "black") +
   scale_x_continuous(limits = c(0, 14), breaks = c(0, 2, 7, 14),
                      expand = expansion(mult = c(0.01, 0.03))) +
   coord_cartesian(clip = "off") +
   labs(x = NULL, y = "Number at risk") +
-  theme_classic(base_size = 12) +
+  theme_classic(base_size = 11) +
   theme(
     axis.line = element_blank(),
     axis.ticks = element_blank(),
     axis.text.x = element_blank(),
     axis.text.y = element_text(color = "black", size = 10, margin = margin(r = 12)),
     axis.title.y = element_text(color = "black", size = 11, angle = 0,
-                                hjust = 1.05, vjust = 1.0),
+                                hjust = 1.08, vjust = 1.0),
     axis.title.x = element_blank(),
-    plot.margin = margin(0, 28, 8, 12)
+    plot.margin = margin(0, 26, 10, 12)
   )
 
-g <- arrangeGrob(p1, p2, ncol = 1, heights = c(4.5, 0.9))
-png(file.path(OUT_DIR, "cxr_noaf_fig3_cif.png"),
-    width = 1800, height = 1350, res = 200)
+g <- arrangeGrob(p1, p2, ncol = 1, heights = c(4.6, 0.9))
+out <- file.path(OUT_DIR, "cxr_noaf_fig3_cif.png")
+if (capabilities("cairo")) {
+  png(out, width = 2126, height = 2025, res = 300, type = "cairo", bg = "white")
+} else {
+  png(out, width = 2126, height = 2025, res = 300, bg = "white")
+}
 grid.draw(g)
 dev.off()
-cat("Wrote out/cxr_noaf_fig3_cif.png\n")
+cat("Wrote", out, "\n")
 print(pts)
 print(risk[, c("time", "group_label", "n")])

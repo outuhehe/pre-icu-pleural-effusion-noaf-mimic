@@ -1,5 +1,6 @@
 # make_noaf_subgroup_forest.R
-# Exploratory subgroup forest plot for the MIMIC-IV NOAF model. Base R graphics.
+# Publication-size exploratory subgroup forest plot (Figure S1).
+# Canvas: 180 mm at 300 dpi = 2126 px wide. All text >= 8 pt.
 # ASCII only.
 
 PROJ <- Sys.getenv("MIMIC_PROJ", unset = getwd())
@@ -8,33 +9,32 @@ in_csv <- file.path(out_dir, "cxr_205_noaf_subgroups.csv")
 if (!file.exists(in_csv)) stop(paste("Missing subgroup CSV:", in_csv))
 rows <- read.csv(in_csv, stringsAsFactors = FALSE, check.names = FALSE)
 
-w <- 2240; h <- 1660
+W <- 2126; H <- 1860; RES <- 300
 out <- file.path(out_dir, "cxr_noaf_subgroup_forest.png")
 if (capabilities("cairo")) {
-  png(out, width = w, height = h, res = 72, type = "cairo")
+  png(out, width = W, height = H, res = RES, type = "cairo", bg = "white")
 } else {
-  png(out, width = w, height = h, res = 72)
+  png(out, width = W, height = H, res = RES, bg = "white")
 }
-par(mar = c(0, 0, 0, 0))
-plot(0, 0, type = "n", xlim = c(0, w), ylim = c(h, 0), axes = FALSE, xlab = "", ylab = "", xaxs = "i", yaxs = "i")
+par(mar = c(0, 0, 0, 0), family = "sans")
+plot(0, 0, type = "n", xlim = c(0, W), ylim = c(H, 0), axes = FALSE,
+     xlab = "", ylab = "", xaxs = "i", yaxs = "i")
 
-subX <- 40; subW <- 500
-nX <- 545; nW <- 230
-evX <- 780; evW <- 150
-x0 <- 980; x1 <- 1580
-orX <- 1610; orW <- 360
-pX <- 1985; pW <- 220
-top <- 100
-y <- top
-minVal <- 0.6; maxVal <- 3.0
+subX <- 50
+nX <- 528
+evX <- 740
+x0 <- 805; x1 <- 1510
+orX <- 1695
+pX <- 1985
+minVal <- 0.6; maxVal <- 3.2
 logMin <- log(minVal); logMax <- log(maxVal)
 map_x <- function(v) x0 + ((log(v) - logMin) / (logMax - logMin)) * (x1 - x0)
 
-text(subX, 70, "Subgroup", adj = c(0, 0.5), cex = 26 / 12, font = 2)
-text(nX + nW / 2, 70, "No. of patients", adj = c(0.5, 0.5), cex = 26 / 12, font = 2)
-text(evX + evW / 2, 70, "Events", adj = c(0.5, 0.5), cex = 26 / 12, font = 2)
-text(orX + orW / 2, 70, "OR (95% CI)", adj = c(0.5, 0.5), cex = 26 / 12, font = 2)
-text(pX + pW / 2, 70, "P interaction", adj = c(0.5, 0.5), cex = 26 / 12, font = 2)
+text(subX, 66, "Subgroup", adj = c(0, 0.5), cex = 8.9 / 12, font = 2)
+text(nX, 66, "No. of patients", adj = c(0.5, 0.5), cex = 8.9 / 12, font = 2)
+text(evX, 66, "Events", adj = c(0.5, 0.5), cex = 8.9 / 12, font = 2)
+text(orX, 66, "OR (95% CI)", adj = c(0.5, 0.5), cex = 8.9 / 12, font = 2)
+text(pX, 66, "P interaction", adj = c(0.5, 0.5), cex = 8.9 / 12, font = 2)
 
 groups <- list()
 for (i in seq_len(nrow(rows))) {
@@ -46,42 +46,44 @@ for (i in seq_len(nrow(rows))) {
   groups[[k]]$idx <- c(groups[[k]]$idx, i)
 }
 
+y <- 100
 for (grp in groups) {
-  y <- y + 46
-  text(subX, y - 20, grp$name, adj = c(0, 0.5), cex = 26 / 12, font = 2)
-  text(pX + pW / 2, y - 20, grp$p, adj = c(0.5, 0.5), cex = 25 / 12, font = 1)
-  segments(subX, y + 4, w - 40, y + 4, col = "gray65", lwd = 2)
-  y <- y + 8
+  y <- y + 52
+  text(subX, y, grp$name, adj = c(0, 0.5), cex = 8.9 / 12, font = 2)
+  text(pX, y, grp$p, adj = c(0.5, 0.5), cex = 8.9 / 12, font = 1)
+  segments(subX, y + 24, W - 60, y + 24, col = "gray65", lwd = 1.4)
+  y <- y + 26
   for (i in grp$idx) {
-    y <- y + 56
-    yy <- y - 28
-    text(subX, yy, paste0("  ", rows$level[i]), adj = c(0, 0.5), cex = 25 / 12)
-    text(nX + nW / 2, yy, as.character(rows$n[i]), adj = c(0.5, 0.5), cex = 25 / 12)
-    text(evX + evW / 2, yy, as.character(rows$events[i]), adj = c(0.5, 0.5), cex = 25 / 12)
+    y <- y + 58
+    text(subX, y, paste0("  ", rows$level[i]), adj = c(0, 0.5), cex = 8.9 / 12)
+    text(nX, y, as.character(rows$n[i]), adj = c(0.5, 0.5), cex = 8.9 / 12)
+    text(evX, y, as.character(rows$events[i]), adj = c(0.5, 0.5), cex = 8.9 / 12)
     orv <- as.numeric(rows$OR[i]); lcl <- as.numeric(rows$LCL[i]); ucl <- as.numeric(rows$UCL[i])
     xl <- map_x(lcl); xu <- map_x(ucl); xp <- map_x(orv)
-    segments(xl, yy, xu, yy, lwd = 2)
-    segments(xl, yy - 7, xl, yy + 7, lwd = 2)
-    segments(xu, yy - 7, xu, yy + 7, lwd = 2)
-    rect(xp - 6, yy - 6, xp + 6, yy + 6, col = "black", border = "black")
+    segments(xl, y, xu, y, lwd = 1.6)
+    segments(xl, y - 9, xl, y + 9, lwd = 1.6)
+    segments(xu, y - 9, xu, y + 9, lwd = 1.6)
+    rect(xp - 7, y - 7, xp + 7, y + 7, col = "black", border = "black")
     txt <- sprintf("%.3f (%.3f-%.3f)", orv, lcl, ucl)
-    text(orX + orW / 2, yy, txt, adj = c(0.5, 0.5), cex = 25 / 12)
+    text(orX, y, txt, adj = c(0.5, 0.5), cex = 8.9 / 12)
   }
 }
 
-yAxis <- y + 34
+yAxis <- y + 38
 refX <- map_x(1.0)
-segments(refX, top + 50, refX, yAxis - 10, col = "gray50", lwd = 2, lty = 2)
-segments(x0, yAxis, x1, yAxis, lwd = 3)
+segments(refX, 96, refX, yAxis - 8, col = "gray50", lwd = 1.4, lty = 2)
+segments(x0, yAxis, x1, yAxis, lwd = 2)
 ticks <- c(0.6, 0.8, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0)
 for (t in ticks) {
   xt <- map_x(t)
-  segments(xt, yAxis, xt, yAxis + 8, lwd = 2)
+  segments(xt, yAxis, xt, yAxis + 9, lwd = 1.5)
   tickText <- if (t == 1.0) "1.0" else format(t, digits = 3, trim = TRUE)
-  text(xt, yAxis + 27, tickText, adj = c(0.5, 0.5), cex = 21 / 12)
+  text(xt, yAxis + 32, tickText, adj = c(0.5, 0.5), cex = 8.9 / 12)
 }
-text((x0 + x1) / 2, yAxis + 94, "Odds ratio (log scale)", adj = c(0.5, 0.5), cex = 21 / 12)
-text(x0 - 10, yAxis + 58, "Lower odds of NOAF", adj = c(0, 0.5), cex = 21 / 12)
-text(x1, yAxis + 58, "Higher odds of NOAF", adj = c(1, 0.5), cex = 21 / 12)
+text((x0 + x1) / 2, yAxis + 100, "Odds ratio (log scale)", adj = c(0.5, 0.5), cex = 8.9 / 12)
+text(x0 - 16, yAxis + 62, "Lower odds of NOAF", adj = c(0, 0.5), cex = 8.9 / 12)
+text(x1, yAxis + 62, "Higher odds of NOAF", adj = c(1, 0.5), cex = 8.9 / 12)
 dev.off()
 cat("Wrote", out, "\n")
+
+

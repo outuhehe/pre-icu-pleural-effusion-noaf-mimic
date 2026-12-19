@@ -6,7 +6,7 @@ The results are reported in the article and its Additional files. The analyses u
 
 Target journal: BMC Cardiovascular Disorders
 
-Package version: 1.3 (2026-12-19)
+Package version: 1.4 (2026-12-19)
 
 ## Five-second reproducibility check
 
@@ -92,8 +92,9 @@ Required on the reviewer's computer:
   `environment/requirements-analysis.txt` records the exact pin.
 - R with the analysis packages ggplot2, gridExtra, cmprsk, survival and splines.
   `renv.lock` records the R 4.6.1 package versions used on the author machine;
-  `environment/README.md` maps environment files to scripts. The figure
-  scripts use base R graphics only and need no extra R package.
+  `environment/README.md` maps environment files to scripts. The scripts in
+  code/figures use base R graphics only; code/R/204_noaf_fig3_cif.R
+  uses ggplot2, gridExtra and cmprsk.
 - A local data folder containing the MIMIC-IV, MIMIC-IV-Note,
   mimiciv_derived and eICU-CRD tables as Parquet or CSV files (see
   docs/DATA_SETUP.md). No PostgreSQL server or client tools are required.
