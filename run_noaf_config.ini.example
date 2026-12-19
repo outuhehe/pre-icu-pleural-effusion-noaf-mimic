@@ -1,0 +1,13 @@
+# Optional local configuration for run_noaf_all.py.
+# Copy this file to run_noaf_config.ini beside run_noaf_all.py and edit.
+# Environment variables override this file; command-line arguments override both.
+
+[data]
+# Folder containing mimiciv_hosp, mimiciv_icu, mimiciv_note, mimiciv_cxr,
+# mimiciv_derived and eicu_crd subfolders (or aliases hosp, icu, note, cxr,
+# derived, eicu). Leave blank to use ./data.
+dir =
+
+[executables]
+# Optional full path. Leave blank for auto-detection from PATH and common install folders.
+rscript =

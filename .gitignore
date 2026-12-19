@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+out/
+logs/
+data/
+work/
+results/
+run_noaf_config.ini

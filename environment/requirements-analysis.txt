@@ -1,0 +1,10 @@
+# Python dependencies for the NOAF analysis scripts.
+# Applies to code/run_noaf_all.py, code/tools/helpers/142_parse_ct_reports_v2.py,
+# code/tools/helpers/verify_expected_outputs.py, code/tests/test_package.py,
+# code/tests/pipeline_selftest.py and code/tests/sql_bind_check.py.
+# Python 3.8 or newer works (3.13.5 was used on the author machine).
+# duckdb==1.4.3 is required by code/run_noaf_all.py for the in-process DuckDB
+# engine. No database server or PostgreSQL client is required. All other
+# scripts use only the Python 3 standard library. R dependencies are locked
+# in renv.lock.
+duckdb==1.4.3

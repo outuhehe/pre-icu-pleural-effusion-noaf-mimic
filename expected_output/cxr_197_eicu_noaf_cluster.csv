@@ -1,0 +1,2 @@
+"model","n","events","n_hospitals","OR","LCL","UCL","p","se_model","se_cluster","se_ratio_cluster_vs_model","OR_CI","p_fmt"
+"adjusted_cluster_hospitalid",125063,10708,188,2.34562134048915,2.06460086201084,2.664892558264,3.55284308849531e-39,0.0591279176384458,0.0651088827520134,1.10115298073137,"2.346 (2.065-2.665)","3.553e-39"

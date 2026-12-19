@@ -1,0 +1,2 @@
+"model","n","events","exposed_n","exposed_events","unexposed_n","unexposed_events","OR","LCL","UCL","p","OR_CI","p_fmt"
+"noaf_after24_los24",3254,207,788,69,2466,138,1.25861510748784,0.910319039990621,1.74017231234992,0.164058638089417,"1.259 (0.910-1.740)","1.641e-01"

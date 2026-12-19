@@ -1,0 +1,95 @@
+folder,file,description
+.github/workflows,ci.yml,Packaged file
+root,.gitignore,"Repository entry file, documentation or launcher"
+root,ANALYSIS_PLAN.md,"Repository entry file, documentation or launcher"
+root,CHANGELOG.md,"Repository entry file, documentation or launcher"
+root,CITATION.cff,"Repository entry file, documentation or launcher"
+root,Dockerfile,"Repository entry file, documentation or launcher"
+root,LICENSE,"Repository entry file, documentation or launcher"
+root,README.md,"Repository entry file, documentation or launcher"
+code/R,193_noaf_table1.R,R analysis script or shared covariate helper
+code/R,194_ct_noaf_models.R,R analysis script or shared covariate helper
+code/R,197_eicu_noaf_models.R,R analysis script or shared covariate helper
+code/R,198_eicu_noaf_table1.R,R analysis script or shared covariate helper
+code/R,199_noaf_ct_size.R,R analysis script or shared covariate helper
+code/R,200_noaf_excl_chf.R,R analysis script or shared covariate helper
+code/R,201_noaf_after24.R,R analysis script or shared covariate helper
+code/R,202_noaf_early24.R,R analysis script or shared covariate helper
+code/R,203_noaf_missing_tables.R,R analysis script or shared covariate helper
+code/R,204_noaf_fig3_cif.R,R analysis script or shared covariate helper
+code/R,205_noaf_subgroups.R,R analysis script or shared covariate helper
+code/R,206_noaf_cov_models.R,R analysis script or shared covariate helper
+code/R,208_noaf_age_valve_sens.R,R analysis script or shared covariate helper
+code/R,209_noaf_negative_control.R,R analysis script or shared covariate helper
+code/R,210_eicu_hospital_sens.R,R analysis script or shared covariate helper
+code/R,214_noaf_baseline_pvalues.R,R analysis script or shared covariate helper
+code/R,216_noaf_timing.R,R analysis script or shared covariate helper
+code/R,999_session_info.R,R analysis script or shared covariate helper
+code/R,noaf_cov_helpers.R,R analysis script or shared covariate helper
+code/figures,make_noaf_flow.R,Base R figure script
+code/figures,make_noaf_forest.R,Base R figure script
+code/figures,make_noaf_subgroup_forest.R,Base R figure script
+code,run_noaf_all.py,"Repository entry file, documentation or launcher"
+code/sql,140_eicu_pleural_effusion_make30.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,142_build_pre24.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,142_ct_all_exposure.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,142a_create_report_flags.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,143_ct_cohort_base.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,144_ct_cohort_outcomes.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,152_ct_pre_icu_aki.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,192_ct_noaf_gate.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,196_eicu_noaf_gate.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,206_noaf_cov_extra.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,207_eicu_noaf_cov_extra.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,215_noaf_cov_prior.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,217_noaf_flow_counts.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,218_eicu_noaf_assert.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,219_noaf_negative_control.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,cxr_main_01_build.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/sql,cxr_probe_01_build.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
+code/tests,pipeline_selftest.py,"Offline package, synthetic-data or SQL binding self-test"
+code/tests,r_selftest.R,"Offline package, synthetic-data or SQL binding self-test"
+code/tests,sql_bind_check.py,"Offline package, synthetic-data or SQL binding self-test"
+code/tests,test_package.py,"Offline package, synthetic-data or SQL binding self-test"
+code/tools/helpers,142_parse_ct_reports_v2.py,Python helper: CT report parser or expected-output verifier
+code/tools/helpers,verify_expected_outputs.py,Python helper: CT report parser or expected-output verifier
+docs,DATA_SETUP.md,"Data setup, version record, derived-concept record or manual override table"
+docs,DERIVED_CONCEPTS.md,"Data setup, version record, derived-concept record or manual override table"
+docs,cxr_142_manual_overrides.csv,"Data setup, version record, derived-concept record or manual override table"
+docs,session_info.txt,"Data setup, version record, derived-concept record or manual override table"
+environment,README.md,Environment dependency file
+environment,requirements-analysis.txt,Environment dependency file
+expected_output,cxr_193_noaf_table1.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_194_ct_noaf_models.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_195_ct_noaf_evalue.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_197_eicu_noaf_cluster.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_197_eicu_noaf_models.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_198_eicu_noaf_evalue.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_198_eicu_noaf_table1.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_199_noaf_ct_size_models.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_199_noaf_ct_size_trend.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_200_noaf_excl_comorb.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_201_noaf_after24.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_202_noaf_early24.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_203_noaf_included_excluded.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_204_noaf_cif_points.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_204_noaf_cif_risk.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_205_noaf_subgroups.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_206_noaf_main_model.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_206_noaf_model_compare.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_208_noaf_age_nonlinear.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_208_noaf_age_valve_interaction.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_208_noaf_age_valve_sens.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_209_noaf_negative_control.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_210_eicu_excl_largest_hospital.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_210_eicu_hospital_summary.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_214_noaf_baseline_p.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_215_noaf_prior_comorb_model.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_216_noaf_timing.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_217_noaf_flow_counts.csv,Expected aggregate CSV output from the final run
+root,renv.lock,"Repository entry file, documentation or launcher"
+root,run_noaf_all.cmd,"Repository entry file, documentation or launcher"
+root,run_noaf_all.ps1,"Repository entry file, documentation or launcher"
+root,run_noaf_all.sh,"Repository entry file, documentation or launcher"
+root,run_noaf_config.ini.example,"Repository entry file, documentation or launcher"
+docs,VERSIONS.md,Software and data versions

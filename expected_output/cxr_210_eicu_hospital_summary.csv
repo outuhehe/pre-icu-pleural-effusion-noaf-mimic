@@ -1,0 +1,11 @@
+"metric","value"
+"hospitals_all",208
+"hospitals_complete_case",188
+"hospitals_excluded",20
+"patients_per_hospital_min",4
+"patients_per_hospital_q1",191
+"patients_per_hospital_median",409
+"patients_per_hospital_q3",829
+"patients_per_hospital_max",4695
+"largest_hospital_patients",4695
+"largest_hospital_share_pct",3.8
