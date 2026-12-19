@@ -1,0 +1,2 @@
+"model","outcome","n","events","HR","LCL","UCL","p","person_hours"
+"cause_specific_cox_primary_adjustment","time_to_noaf_icu",4787,685,1.7428763548404,1.49195586356725,2.0359972184424,2.47752011244889e-12,365606.37

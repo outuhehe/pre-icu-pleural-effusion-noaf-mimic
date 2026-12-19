@@ -65,10 +65,9 @@ PACKAGE_REQUIRED_FILES = [
     "code/sql/cxr_probe_01_build.sql",
     "code/sql/217_noaf_flow_counts.sql",
     "code/sql/218_eicu_noaf_assert.sql",
-    "code/sql/219_noaf_negative_control.sql",
     "code/R/194_ct_noaf_models.R",
-    "code/R/209_noaf_negative_control.R",
     "code/R/210_eicu_hospital_sens.R",
+    "code/R/220_noaf_extra_sens.R",
     "code/figures/make_noaf_flow.R",
     "code/tools/helpers/142_parse_ct_reports_v2.py",
     "code/tools/helpers/verify_expected_outputs.py",
@@ -539,6 +538,7 @@ class Runner:
         ).fetchall()
         vals = {str(k): int(v) for k, v in rows}
         expected = {
+            "first_icu_adult_n": 65366,
             "ct_cohort_outcomes_n": 5187,
             "excluded_esrd_rrt_n": 114,
             "gate_n": 5073,
@@ -829,14 +829,12 @@ class Runner:
         self.execute_sql_file("215_noaf_cov_prior.sql", "sql_mimic_215_cov_prior")
         self.execute_sql_file("217_noaf_flow_counts.sql", "sql_mimic_217_flow")
         self.verify_mimic_flow_assert("assert_mimic_flow_counts")
-        self.execute_sql_file("219_noaf_negative_control.sql", "sql_mimic_219_neg_control")
         exports = [
             ("work_cxr.ct_noaf_gate", "cxr_192_ct_noaf_gate.csv", "export_mimic_192"),
             ("work_cxr.ct_noaf_gate_incl_esrd", "cxr_192_ct_noaf_gate_incl_esrd.csv", "export_mimic_192_incl_esrd"),
             ("work_cxr.ct_noaf_cov_extra", "cxr_206_noaf_cov_extra.csv", "export_mimic_206"),
             ("work_cxr.ct_noaf_cov_prior", "cxr_215_noaf_cov_prior.csv", "export_mimic_215"),
             ("work_cxr.noaf_flow_counts", "cxr_217_noaf_flow_counts.csv", "export_mimic_217"),
-            ("work_cxr.ct_noaf_negative_control", "cxr_219_noaf_negative_control.csv", "export_mimic_219"),
             ("work_cxr.ct_sens_preaki", "cxr_152_ct_sens_preaki.csv", "export_mimic_152_preaki"),
         ]
         for table, fname, tag in exports:
@@ -870,10 +868,10 @@ class Runner:
             ("205_noaf_subgroups.R", "r_205_subgroups"),
             ("206_noaf_cov_models.R", "r_206_models"),
             ("208_noaf_age_valve_sens.R", "r_208_sens"),
-            ("209_noaf_negative_control.R", "r_209_neg_control"),
             ("210_eicu_hospital_sens.R", "r_210_eicu_hosp"),
             ("214_noaf_baseline_pvalues.R", "r_214_p"),
             ("216_noaf_timing.R", "r_216_timing"),
+            ("220_noaf_extra_sens.R", "r_220_extra_sens"),
             ("999_session_info.R", "r_999_session_info"),
         ]
         for fname, tag in r_order:

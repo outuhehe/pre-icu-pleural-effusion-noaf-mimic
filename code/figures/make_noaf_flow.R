@@ -13,7 +13,7 @@ d <- setNames(as.numeric(rows$value), rows$key)
 fmt_n <- function(v) formatC(as.numeric(v), format = "d", big.mark = ",")
 fmt_pct <- function(a, b) sprintf("%.1f", 100.0 * as.numeric(a) / as.numeric(b))
 
-W <- 2126; H <- 1520; RES <- 300
+W <- 2126; H <- 1760; RES <- 300
 
 draw_text <- function(txt, x, y, pt = 9.2, bold = FALSE, adj = 0.5) {
   lines <- strsplit(as.character(txt), "\n", fixed = TRUE)[[1]]
@@ -54,7 +54,9 @@ plot(0, 0, type = "n", xlim = c(0, W), ylim = c(H, 0), axes = FALSE,
      xlab = "", ylab = "", xaxs = "i", yaxs = "i")
 
 cx <- 635
+source_n <- fmt_n(d[["first_icu_adult_n"]])
 hist_n <- fmt_n(d[["ct_cohort_outcomes_n"]])
+ct_pct <- fmt_pct(d[["ct_cohort_outcomes_n"]], d[["first_icu_adult_n"]])
 ex_esrd <- fmt_n(d[["excluded_esrd_rrt_n"]])
 gate <- fmt_n(d[["gate_n"]])
 ex_af <- fmt_n(d[["excluded_prior_af_n"]])
@@ -69,49 +71,56 @@ an_pct <- fmt_pct(d[["complete_noaf_events"]], d[["analytic_n"]])
 c_pos_n <- fmt_n(d[["complete_exposed_n"]]); c_pos_e <- fmt_n(d[["complete_exposed_events"]])
 c_neg_n <- fmt_n(d[["complete_unexposed_n"]]); c_neg_e <- fmt_n(d[["complete_unexposed_events"]])
 
-# Top: initial cohort
-draw_box(90, 55, 1090, 140,
-         paste0("Adult first ICU admissions with a chest CT report\nwithin 24 h before ICU admission (n = ", hist_n, ")"),
+# Top: all adult first ICU admissions
+draw_box(90, 40, 1090, 120,
+         paste0("Adult first ICU admissions\n(n = ", source_n, ")"),
+         bold = FALSE, pt = 9.4)
+draw_arrow(cx, 160, cx, 250)
+
+# Second: those with a qualifying chest CT within 24 h before ICU admission
+draw_box(90, 250, 1090, 140,
+         paste0("Chest CT report within 24 h before ICU admission\n",
+                "n = ", hist_n, " (", ct_pct, "% of ", source_n, ")"),
          bold = FALSE, pt = 9.0)
-draw_arrow(cx, 195, cx, 295)
-draw_line(cx, 225, 1350, 225)
-draw_box(1350, 170, 710, 140,
+draw_arrow(cx, 390, cx, 490)
+draw_line(cx, 430, 1350, 430)
+draw_box(1350, 365, 710, 140,
          paste0("Excluded: ESRD (index admission)\nor pre-ICU RRT (n = ", ex_esrd, ")"),
          bold = FALSE, pt = 8.9)
 
-draw_box(90, 295, 1090, 120, paste0("Eligible chest CT cohort (n = ", gate, ")"), bold = TRUE, pt = 9.4)
-draw_arrow(cx, 415, cx, 515)
-draw_line(cx, 465, 1350, 465)
-draw_box(1350, 405, 710, 140,
+draw_box(90, 490, 1090, 100, paste0("Eligible chest CT cohort (n = ", gate, ")"), bold = TRUE, pt = 9.4)
+draw_arrow(cx, 590, cx, 690)
+draw_line(cx, 640, 1350, 640)
+draw_box(1350, 575, 710, 140,
          paste0("Excluded: prior atrial\nfibrillation (n = ", ex_af, ")"),
          bold = FALSE, pt = 8.9)
 
-draw_box(90, 515, 1090, 150, paste0("No prior atrial fibrillation\n(n = ", noaf, ")"), bold = TRUE, pt = 9.4)
+draw_box(90, 690, 1090, 140, paste0("No prior atrial fibrillation\n(n = ", noaf, ")"), bold = TRUE, pt = 9.4)
 
 # Branch into exposure groups
-draw_line(cx, 665, cx, 720)
-draw_line(570, 720, 1550, 720)
-draw_arrow(570, 720, 570, 775)
-draw_arrow(1550, 720, 1550, 775)
+draw_line(cx, 830, cx, 885)
+draw_line(570, 885, 1550, 885)
+draw_arrow(570, 885, 570, 940)
+draw_arrow(1550, 885, 1550, 940)
 
-draw_box(90, 775, 960, 155,
+draw_box(90, 940, 960, 145,
          paste0("CT pleural effusion positive\nn = ", pos_n, "\nNOAF ", pos_e, " (", pos_pct, "%)"),
          bold = FALSE, pt = 9.2)
-draw_box(1070, 775, 960, 155,
+draw_box(1070, 940, 960, 145,
          paste0("CT pleural effusion negative\nn = ", neg_n, "\nNOAF ", neg_e, " (", neg_pct, "%)"),
          bold = FALSE, pt = 9.2)
 
 # Merge into complete-covariate analytic cohort
-draw_line(570, 930, 570, 980)
-draw_line(1550, 930, 1550, 980)
-draw_line(570, 980, 1550, 980)
-draw_arrow(cx, 980, cx, 1070)
-draw_line(cx, 1065, 1350, 1065)
-draw_box(1350, 1000, 710, 140,
+draw_line(570, 1085, 570, 1110)
+draw_line(1550, 1085, 1550, 1110)
+draw_line(570, 1110, 1550, 1110)
+draw_arrow(cx, 1110, cx, 1290)
+draw_line(cx, 1220, 1350, 1220)
+draw_box(1350, 1150, 710, 140,
          paste0("Excluded: missing\ncovariates (n = ", ex_miss, ")"),
          bold = FALSE, pt = 8.9)
 
-draw_box(90, 1070, 1090, 250,
+draw_box(90, 1290, 1090, 235,
          paste0("Complete-covariate analytic cohort\nn = ", an_n, "; NOAF ", an_e, " (", an_pct, "%)\n",
                 "CT positive ", c_pos_n, " (NOAF ", c_pos_e, ")\n",
                 "CT negative ", c_neg_n, " (NOAF ", c_neg_e, ")"),
@@ -119,7 +128,7 @@ draw_box(90, 1070, 1090, 250,
 
 note <- paste0("Exposure: pleural effusion on the last chest CT report within 24 h before ICU admission.\n",
                "Outcome: first documented atrial fibrillation during the ICU stay.")
-draw_text(note, W / 2, 1400, pt = 8.8, bold = FALSE)
+draw_text(note, W / 2, 1690, pt = 8.8, bold = FALSE)
 
 dev.off()
 cat("Wrote", out, "\n")

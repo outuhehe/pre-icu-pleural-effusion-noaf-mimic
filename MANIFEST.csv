@@ -20,10 +20,10 @@ code/R,204_noaf_fig3_cif.R,R analysis script or shared covariate helper
 code/R,205_noaf_subgroups.R,R analysis script or shared covariate helper
 code/R,206_noaf_cov_models.R,R analysis script or shared covariate helper
 code/R,208_noaf_age_valve_sens.R,R analysis script or shared covariate helper
-code/R,209_noaf_negative_control.R,R analysis script or shared covariate helper
 code/R,210_eicu_hospital_sens.R,R analysis script or shared covariate helper
 code/R,214_noaf_baseline_pvalues.R,R analysis script or shared covariate helper
 code/R,216_noaf_timing.R,R analysis script or shared covariate helper
+code/R,220_noaf_extra_sens.R,R analysis script or shared covariate helper
 code/R,999_session_info.R,R analysis script or shared covariate helper
 code/R,noaf_cov_helpers.R,R analysis script or shared covariate helper
 code/figures,make_noaf_flow.R,Base R figure script
@@ -44,7 +44,6 @@ code/sql,207_eicu_noaf_cov_extra.sql,"DuckDB SQL script for the NOAF cohort, eIC
 code/sql,215_noaf_cov_prior.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
 code/sql,217_noaf_flow_counts.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
 code/sql,218_eicu_noaf_assert.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
-code/sql,219_noaf_negative_control.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
 code/sql,cxr_main_01_build.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
 code/sql,cxr_probe_01_build.sql,"DuckDB SQL script for the NOAF cohort, eICU-CRD validation or assertions"
 code/tests,pipeline_selftest.py,"Offline package, synthetic-data or SQL binding self-test"
@@ -80,13 +79,14 @@ expected_output,cxr_206_noaf_model_compare.csv,Expected aggregate CSV output fro
 expected_output,cxr_208_noaf_age_nonlinear.csv,Expected aggregate CSV output from the final run
 expected_output,cxr_208_noaf_age_valve_interaction.csv,Expected aggregate CSV output from the final run
 expected_output,cxr_208_noaf_age_valve_sens.csv,Expected aggregate CSV output from the final run
-expected_output,cxr_209_noaf_negative_control.csv,Expected aggregate CSV output from the final run
 expected_output,cxr_210_eicu_excl_largest_hospital.csv,Expected aggregate CSV output from the final run
 expected_output,cxr_210_eicu_hospital_summary.csv,Expected aggregate CSV output from the final run
 expected_output,cxr_214_noaf_baseline_p.csv,Expected aggregate CSV output from the final run
 expected_output,cxr_215_noaf_prior_comorb_model.csv,Expected aggregate CSV output from the final run
 expected_output,cxr_216_noaf_timing.csv,Expected aggregate CSV output from the final run
 expected_output,cxr_217_noaf_flow_counts.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_220_noaf_cox.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_220_noaf_infection_sens.csv,Expected aggregate CSV output from the final run
 root,renv.lock,"Repository entry file, documentation or launcher"
 root,run_noaf_all.cmd,"Repository entry file, documentation or launcher"
 root,run_noaf_all.ps1,"Repository entry file, documentation or launcher"

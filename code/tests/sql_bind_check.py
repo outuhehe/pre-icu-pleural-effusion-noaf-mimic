@@ -175,7 +175,7 @@ def main():
     corpus = "\n".join(corpus_parts)
     missing_refs = [name for name in exp if name not in corpus]
     check("every expected_output CSV is named by package code", not missing_refs, ", ".join(missing_refs))
-    check("expected_output has 28 aggregate CSV files", len(exp) == 28, "{} files".format(len(exp)))
+    check("expected_output has 29 aggregate CSV files", len(exp) == 29, "{} files".format(len(exp)))
 
     if opts.live:
         live_check(opts)

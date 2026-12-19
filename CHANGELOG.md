@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.5 - 2026-12-20
+
+- Removed the negative-control scripts and expected output
+  (`code/sql/219_noaf_negative_control.sql`,
+  `code/R/209_noaf_negative_control.R`,
+  `expected_output/cxr_209_noaf_negative_control.csv`) that were no longer part
+  of the manuscript.
+- Added `code/R/220_noaf_extra_sens.R` for the infection-exclusion sensitivity
+  analysis and the cause-specific Cox model for time to NOAF.
+- Added the 65,366 adult first ICU source denominator and 5,187 qualifying CT
+  reports (7.9%) to `code/sql/217_noaf_flow_counts.sql` and Figure 1.
+- Updated expected_output to 29 aggregate CSV files and synchronized README,
+  ANALYSIS_PLAN, CITATION.cff and the version record.
+
 ## v1.4 - 2026-12-19
 
 - Updated the figure scripts to write publication-size PNGs at 2126 px wide

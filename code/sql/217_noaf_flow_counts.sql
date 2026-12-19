@@ -8,6 +8,7 @@ DROP TABLE IF EXISTS work_cxr.noaf_flow_counts;
 CREATE TABLE work_cxr.noaf_flow_counts AS
 WITH cnt AS (
   SELECT
+    (SELECT count(*) FROM work_cxr.cohort_base) AS first_icu_adult_n,
     (SELECT count(*) FROM work_cxr.ct_cohort_outcomes) AS ct_cohort_outcomes_n,
     (SELECT count(*) FROM work_cxr.ct_cohort_outcomes
       WHERE esrd_dx <> 0 OR rrt_pre24 <> 0) AS excluded_esrd_rrt_n,
@@ -23,7 +24,8 @@ cc AS (
   FROM work_cxr.ct_noaf_gate g
   WHERE g.prior_af = 0
 )
-SELECT 'ct_cohort_outcomes_n' AS key, ct_cohort_outcomes_n::bigint AS value FROM cnt
+SELECT 'first_icu_adult_n' AS key, first_icu_adult_n::bigint AS value FROM cnt
+UNION ALL SELECT 'ct_cohort_outcomes_n', ct_cohort_outcomes_n FROM cnt
 UNION ALL SELECT 'excluded_esrd_rrt_n', excluded_esrd_rrt_n FROM cnt
 UNION ALL SELECT 'gate_n', gate_n FROM cnt
 UNION ALL SELECT 'excluded_prior_af_n', excluded_prior_af_n FROM cnt

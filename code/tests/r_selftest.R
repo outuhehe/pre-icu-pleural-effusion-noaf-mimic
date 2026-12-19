@@ -93,7 +93,7 @@ check("synthetic logistic model recovers a positive association",
       b > 0 && or_hat > 1.5 && lo > 1,
       sprintf("OR %.3f (%.3f-%.3f)", or_hat, lo, hi))
 
-# 4. Negative control: exposure unrelated to a synthetic outcome.
+# 4. Null-exposure synthetic check: exposure unrelated to a synthetic outcome.
 y0 <- rbinom(n, 1, plogis(-2.2 + 0.01 * (age - 65)))
 fit0 <- glm(y0 ~ exp_group + age, family = binomial())
 s0 <- summary(fit0)$coefficients
@@ -101,7 +101,7 @@ b0 <- s0["exp_group", "Estimate"]
 se0 <- s0["exp_group", "Std. Error"]
 lo0 <- exp(b0 - 1.96 * se0)
 hi0 <- exp(b0 + 1.96 * se0)
-check("negative control interval includes 1",
+check("null-exposure synthetic interval includes 1",
       lo0 <= 1 && hi0 >= 1,
       sprintf("OR %.3f (%.3f-%.3f)", exp(b0), lo0, hi0))
 

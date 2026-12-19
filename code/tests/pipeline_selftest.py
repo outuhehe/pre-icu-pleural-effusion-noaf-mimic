@@ -171,7 +171,7 @@ def test_duckdb_loader(tmp):
 def test_expected_contracts():
     exp_dir = ROOT / "expected_output"
     files = sorted(p.name for p in exp_dir.glob("*.csv"))
-    check("shipped expected_output has 28 aggregate CSV files", len(files) == 28, "{} files".format(len(files)))
+    check("shipped expected_output has 29 aggregate CSV files", len(files) == 29, "{} files".format(len(files)))
     banned = {"subject_id", "stay_id", "hadm_id", "note_id", "patientunitstayid"}
     bad_headers = []
     for p in sorted(exp_dir.glob("*.csv")):
@@ -188,6 +188,8 @@ def test_expected_contracts():
             counts[row["key"]] = int(row["value"])
     c = counts
     checks = [
+        ("first ICU adult source total equals 65,366", c.get("first_icu_adult_n") == 65366),
+        ("CT cohort is a subset of first ICU adults", c["ct_cohort_outcomes_n"] <= c["first_icu_adult_n"]),
         ("ct cohort minus ESRD equals gate", c["ct_cohort_outcomes_n"] - c["excluded_esrd_rrt_n"] == c["gate_n"]),
         ("gate equals prior AF plus free of prior AF", c["excluded_prior_af_n"] + c["no_prior_af_n"] == c["gate_n"]),
         ("free of prior AF minus missing covariates equals analytic", c["no_prior_af_n"] - c["excluded_missing_cov_n"] == c["analytic_n"]),

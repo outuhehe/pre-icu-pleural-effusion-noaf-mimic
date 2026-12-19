@@ -6,7 +6,7 @@ The results are reported in the article and its Additional files. The analyses u
 
 Target journal: BMC Cardiovascular Disorders
 
-Package version: 1.4 (2026-12-19)
+Package version: 1.5 (2026-12-20)
 
 ## Five-second reproducibility check
 
@@ -19,7 +19,7 @@ Package version: 1.4 (2026-12-19)
   `mimiciv_icu`, `mimiciv_note`, `mimiciv_derived`, `eicu_crd`); see
   docs/DATA_SETUP.md. DuckDB opens these files as views in
   memory and writes all intermediate tables inside its own in-memory database.
-- Expected outputs: 28 aggregate CSV files in expected_output/; a successful
+- Expected outputs: 29 aggregate CSV files in expected_output/; a successful
   run ends with `VERIFY RESULT: PASS` and copies the verified files to
   results/, while row-level intermediate CSVs stay locally under out/.
 - Cohort anchors: MIMIC-IV 4,787 analytic patients (686 NOAF events; 685 in
@@ -47,14 +47,14 @@ Package version: 1.4 (2026-12-19)
 | Folder or file | What it holds |
 |---|---|
 | root | four platform launchers, `run_noaf_config.ini.example`, `Dockerfile`, `README.md`, `ANALYSIS_PLAN.md`, `renv.lock`, `LICENSE`, `CITATION.cff`, `CHANGELOG.md`, `.gitignore`, `.github/workflows/ci.yml` |
-| `code/` | extraction and analysis scripts: master pipeline (`run_noaf_all.py`), SQL, R analysis, figure scripts, helper modules and tests | 17 DuckDB SQL scripts called by the pipeline: MIMIC-IV cohort and exposure chain, eICU-CRD direction-validation chain, flow counts, negative-control outcome and assertions |
+| `code/` | extraction and analysis scripts: master pipeline (`run_noaf_all.py`), SQL, R analysis, figure scripts, helper modules and tests | 16 DuckDB SQL scripts called by the pipeline: MIMIC-IV cohort and exposure chain, eICU-CRD direction-validation chain, flow counts, total source denominator and assertions |
 | `code/R/` | analysis scripts using MIMIC_PROJ/out paths with stopifnot checks, plus `noaf_cov_helpers.R` and `999_session_info.R` |
 | `code/figures/` | cross-platform base R scripts for Figure 1, Figure 3 and Figure S1 |
 | `code/tools/helpers/` | clause-level CT report parser and expected-output verifier |
 | `code/tests/` | `test_package.py`, `pipeline_selftest.py`, `r_selftest.R` and `sql_bind_check.py`; offline checks need no database or patient data, and `--live --data-dir` binds against local data files in DuckDB |
 | `environment/` | `requirements-analysis.txt` and `README.md` mapping Python and R environments to scripts |
 | `docs/` | version records, derived-concept record, data-setup guide, real sessionInfo and manual report overrides |
-| `expected_output/` | 28 final-run aggregate CSV outputs matching the manuscript |
+| `expected_output/` | 29 final-run aggregate CSV outputs matching the manuscript |
 
 ## Scripts
 
@@ -69,16 +69,17 @@ Package version: 1.4 (2026-12-19)
 | `code/sql/cxr_probe_01_build.sql`, `code/sql/cxr_main_01_build.sql`, `code/sql/142_build_pre24.sql` | Base adult first-ICU-stay cohort and 48 h AKI flag, ventilation and vasoactive flags, last pre-ICU CT report body per stay |
 | `code/sql/142a_create_report_flags.sql`, `code/sql/142_ct_all_exposure.sql` | Load parser output and build the pre-ICU CT effusion exposure table |
 | `code/sql/143_ct_cohort_base.sql`, `code/sql/144_ct_cohort_outcomes.sql`, `code/sql/152_ct_pre_icu_aki.sql` | CT cohort base, ICU outcomes and pre-ICU AKI sensitivity flag |
-| `code/sql/192_ct_noaf_gate.sql`, `code/sql/206_noaf_cov_extra.sql`, `code/sql/215_noaf_cov_prior.sql`, `code/sql/217_noaf_flow_counts.sql`, `code/sql/219_noaf_negative_control.sql` | NOAF analytic gate, extra and prior-admission covariates, flow counts, negative-control outcome and SQL assertions |
+| `code/sql/192_ct_noaf_gate.sql`, `code/sql/206_noaf_cov_extra.sql`, `code/sql/215_noaf_cov_prior.sql`, `code/sql/217_noaf_flow_counts.sql` | NOAF analytic gate, extra and prior-admission covariates, flow counts including the 65,366-adult source denominator, and SQL assertions |
 | `code/sql/140_eicu_pleural_effusion_make30.sql`, `code/sql/196_eicu_noaf_gate.sql`, `code/sql/207_eicu_noaf_cov_extra.sql`, `code/sql/218_eicu_noaf_assert.sql` | eICU-CRD diagnosis-level direction-validation chain and assertions |
 | `code/tools/helpers/142_parse_ct_reports_v2.py` | Clause-level CT report parser with stable-wording handling and manual override fallback |
 | `code/tools/helpers/verify_expected_outputs.py` | Numeric comparison of generated `out/` CSVs with `expected_output/` (tolerance 1e-9, row order ignored) |
 | `code/R/noaf_cov_helpers.R` | Shared covariate derivations, logistic wrapper, E-value helper, SMD functions, cluster-robust SE helper and step-curve helper used across MIMIC-IV and eICU-CRD scripts |
-| `code/R/193_noaf_table1.R`, `code/R/214_noaf_baseline_pvalues.R` | Table 2 and Table 7 baseline characteristics and P values |
-| `code/R/194_ct_noaf_models.R`, `code/R/206_noaf_cov_models.R` | Primary MIMIC-IV crude and adjusted models, stepwise and full models, prior-admission model and E-values |
+| `code/R/193_noaf_table1.R`, `code/R/214_noaf_baseline_pvalues.R` | Table 1 (MIMIC-IV baseline) and Table 5 (eICU-CRD baseline) characteristics and P values |
+| `code/R/194_ct_noaf_models.R`, `code/R/206_noaf_cov_models.R` | Primary MIMIC-IV crude and adjusted models, stepwise (Table 2) and full (Table 3) models, prior-admission model and E-values |
 | `code/R/197_eicu_noaf_models.R`, `code/R/198_eicu_noaf_table1.R` | eICU-CRD models with hospital-clustered SE, E-values and baseline table |
 | `code/R/199_noaf_ct_size.R`, `code/R/200_noaf_excl_chf.R`, `code/R/201_noaf_after24.R`, `code/R/202_noaf_early24.R`, `code/R/208_noaf_age_valve_sens.R` | Sensitivity analyses: CT size, CHF or malignancy exclusion, timing windows, age and valvular disease |
-| `code/R/209_noaf_negative_control.R`, `code/R/210_eicu_hospital_sens.R` | Negative-control outcome (first-day glucose below 70 mg/dL) and eICU-CRD hospital-level description plus sensitivity excluding the largest hospital |
+| `code/R/210_eicu_hospital_sens.R` | eICU-CRD hospital-level description and sensitivity excluding the largest hospital |
+| `code/R/220_noaf_extra_sens.R` | Infection-exclusion sensitivity (Table 4) and cause-specific Cox model for time to NOAF (Additional file 3: Table S7) |
 | `code/R/203_noaf_missing_tables.R`, `code/R/204_noaf_fig3_cif.R`, `code/R/205_noaf_subgroups.R`, `code/R/216_noaf_timing.R`, `code/R/999_session_info.R` | Included-versus-excluded table, competing-risk cumulative incidence, subgroups, timing summary and sessionInfo |
 | `code/figures/make_noaf_flow.R`, `code/figures/make_noaf_forest.R`, `code/figures/make_noaf_subgroup_forest.R` | Figure 1 flow diagram, Figure 3 forest plot and Figure S1 subgroup forest plot |
 | `code/tests/test_package.py`, `code/tests/pipeline_selftest.py`, `code/tests/r_selftest.R`, `code/tests/sql_bind_check.py` | Package unit tests, synthetic Python and R self-tests, offline SQL runner binding checks and optional live DuckDB schema binding checks |
@@ -162,7 +163,7 @@ logs/run_summary.json blocks a second all or verify run unless `--overwrite`
 is passed. Run `python3 code/run_noaf_all.py --help` for all options.
 
 All logs are written to logs/ under the package folder; generated CSVs and
-figures are written to out/, and the 28 verified aggregate CSVs are copied to
+figures are written to out/, and the 29 verified aggregate CSVs are copied to
 results/ after verification.
 
 ### Automatic verification
@@ -170,7 +171,7 @@ results/ after verification.
 At the end the pipeline calls code/tools/helpers/verify_expected_outputs.py. It compares every
 expected CSV in expected_output/ with the generated file in out/ using numeric
 tolerance 1e-9; row order is ignored and every file must be present. The run
-exits with code 0 only when all 28 aggregate files pass and prints
+exits with code 0 only when all 29 aggregate files pass and prints
 VERIFY RESULT: PASS. A missing file, a changed row count, a changed identifier
 or a numeric difference above 1e-9 makes the run exit non-zero.
 
@@ -178,7 +179,7 @@ Each DuckDB export uses `SELECT * ... ORDER BY ALL` so SQL export row order is
 deterministic across machines. Each pipeline stage prints its elapsed time,
 appends tag,seconds rows to logs/timings.csv and records START, DONE and
 FINISHED lines in logs/run.log for reporting the reproduction cost on another
-computer. After verification the runner copies the 28 aggregate CSVs to
+computer. After verification the runner copies the 29 aggregate CSVs to
 results/ and writes logs/run_summary.json plus a copy at
 results/run_summary.json with status, stage, elapsed time, engine version, data
 directory, per-step timings and the byte size and SHA256 of each CSV in
@@ -192,10 +193,10 @@ export ct_all_pre24 report bodies -> code/tools/helpers/142_parse_ct_reports_v2.
 142a_create_report_flags.sql -> load ct_report_flags -> 142_ct_all_exposure.sql ->
 143_ct_cohort_base.sql -> 144_ct_cohort_outcomes.sql -> 152_ct_pre_icu_aki.sql ->
 192_ct_noaf_gate.sql -> 206_noaf_cov_extra.sql -> 215_noaf_cov_prior.sql ->
-217_noaf_flow_counts.sql -> 219_noaf_negative_control.sql. Exports:
+217_noaf_flow_counts.sql. Exports:
 cxr_192_ct_noaf_gate.csv, cxr_192_ct_noaf_gate_incl_esrd.csv,
-cxr_206_noaf_cov_extra.csv, cxr_215_noaf_cov_prior.csv, cxr_217_noaf_flow_counts.csv,
-cxr_219_noaf_negative_control.csv and cxr_152_ct_sens_preaki.csv.
+cxr_206_noaf_cov_extra.csv, cxr_215_noaf_cov_prior.csv, cxr_217_noaf_flow_counts.csv
+and cxr_152_ct_sens_preaki.csv.
 
 eICU-CRD:
 140_eicu_pleural_effusion_make30.sql -> 196_eicu_noaf_gate.sql ->
@@ -225,7 +226,7 @@ in decimal arithmetic before export.
 ## R order
 
 Run R scripts in this order: 193, 194, 197, 198, 199, 200, 201, 202, 203, 204,
-205, 206, 208, 209, 210, 214, 216, then 999_session_info. Scripts that need shared
+205, 206, 208, 210, 214, 216, 220, then 999_session_info. Scripts that need shared
 covariate derivations or E-values source noaf_cov_helpers.R. Then run
 code/figures/make_noaf_flow.R,
 code/figures/make_noaf_forest.R and code/figures/make_noaf_subgroup_forest.R. Note that
@@ -236,21 +237,20 @@ the hospital-clustered robust SE result to cxr_197_eicu_noaf_cluster.csv.
 ## Where the numbers come from
 
 - 192: MIMIC-IV NOAF analytic cohort (cxr_192_ct_noaf_gate.csv).
-- 193 + 214: Table 2 (MIMIC-IV baseline and P values).
-- 206 + 194: Table 3 (crude and stepwise adjusted models), Table 5 full model,
-  and E-value.
-- 194, 199, 200, 201, 202, 208 and 206 (prior model): Table 4 sensitivity
-  analyses; 199 also gives the CT size trend; 208 gives age non-linearity and
-  valvular interaction.
-- 203 + 214: Table S2 (included vs excluded).
+- 193 + 214: Table 1 (MIMIC-IV baseline characteristics and P values).
+- 206 + 194: Table 2 (stepwise models), Table 3 (full adjusted model), and E-value.
+- 194, 199, 200, 201, 202, 208, 206 (prior model) and 220 (infection exclusion):
+  Table 4 sensitivity analyses; 199 also gives the CT size trend; 208 gives age
+  non-linearity and valvular interaction; 220 gives the cause-specific Cox model
+  in Additional file 3 Table S7.
+- 203 + 214: Table S3 (included vs excluded).
 - 197: Table 6 (eICU-CRD models, E-value) and hospital-cluster sensitivity.
-- 198 + 214: Table 7 (eICU-CRD baseline and P values; the legacy R output labels
-  Table5 and TableS1 correspond to manuscript Table 7 and Table S2).
-- 205: Figure S1 subgroup forest input and Additional file 3 Table S6.
-- 209: Additional file 3 Table S5 negative-control outcome (first-day glucose below 70 mg/dL).
-- 210: Additional file 3 Table S4 eICU-CRD hospital size description and sensitivity excluding the largest hospital.
+- 198 + 214: Table 5 (eICU-CRD baseline characteristics and P values).
+- 205: Figure S1 subgroup forest input and Additional file 3 Table S4.
+- 210: Additional file 3 Table S5 eICU-CRD hospital size description and sensitivity excluding the largest hospital.
 - 216: timing summary (median, quartiles, counts within 24 h and 48 h).
-- 217 + code/figures/make_noaf_flow.R: Figure 1 patient flow.
+- 217 + code/figures/make_noaf_flow.R: Figure 1 patient flow including the 65,366-adult source denominator and 5,187 qualifying CT reports (7.9%).
+- 220: Table 4 infection-exclusion row and Additional file 3 Table S7 cause-specific Cox result.
 - 204: Figure 2 competing-risk cumulative incidence.
 - code/figures/make_noaf_forest.R: Figure 3 forest plot including the
   prior-admission-only comorbidity, AF-or-flutter, and retained-ESRD rows.
@@ -259,8 +259,7 @@ the hospital-clustered robust SE result to cxr_197_eicu_noaf_cluster.csv.
 ## Notes
 
 - All scripts are plain ASCII with English comments.
-- Table 2 and Table 7 comorbidity definitions and the prior-admission-only
-  sensitivity analysis are described in the manuscript Methods, Table S1, and Table S3.
+- Comorbidity definitions and the prior-admission-only sensitivity analysis are described in the manuscript Methods and Table S1; comorbidity distributions are shown in Table 1 (MIMIC-IV) and Table 5 (eICU-CRD).
 - E-values use OR + sqrt(OR * (OR - 1)) on the odds ratio scale; the lower
   confidence limit is set to 1 when the interval crosses 1.
 - The 197 cluster model uses Liang-Zeger cluster-robust standard errors by
