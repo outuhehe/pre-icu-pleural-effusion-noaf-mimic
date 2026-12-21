@@ -1,5 +1,5 @@
 # 197_eicu_noaf_models.R
-# eICU direction-validation logistic models: diagnosis-based PE and NOAF.
+# eICU external consistency logistic models: diagnosis-based PE and NOAF.
 # Includes hospital-clustered robust standard errors as a sensitivity analysis.
 # ASCII only.
 

@@ -1,5 +1,5 @@
 # 198_eicu_noaf_table1.R
-# eICU NOAF direction-validation Table 1 (complete cases).
+# eICU NOAF external consistency Table 1 (complete cases).
 # ASCII only.
 
 PROJ <- Sys.getenv("MIMIC_PROJ", unset = getwd())

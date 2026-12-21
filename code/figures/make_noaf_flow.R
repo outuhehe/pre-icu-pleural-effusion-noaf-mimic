@@ -27,21 +27,21 @@ draw_text <- function(txt, x, y, pt = 9.2, bold = FALSE, adj = 0.5) {
 }
 
 draw_box <- function(x, y, bw, bh, txt, bold = FALSE, pt = 9.2) {
-  rect(x, y, x + bw, y + bh, border = "black", lwd = 2.0)
+  rect(x, y, x + bw, y + bh, border = "black", lwd = 2.8)
   draw_text(txt, x + bw / 2, y + bh / 2, pt = if (bold) pt + 0.5 else pt, bold = bold)
 }
 
 draw_arrow <- function(x1, y1, x2, y2) {
-  segments(x1, y1, x2, y2, lwd = 1.8)
+  segments(x1, y1, x2, y2, lwd = 2.8)
   ang <- atan2(y2 - y1, x2 - x1)
   len <- 22
   p1x <- x2 - len * cos(ang - 0.42); p1y <- y2 - len * sin(ang - 0.42)
   p2x <- x2 - len * cos(ang + 0.42); p2y <- y2 - len * sin(ang + 0.42)
-  segments(x2, y2, p1x, p1y, lwd = 1.8)
-  segments(x2, y2, p2x, p2y, lwd = 1.8)
+  segments(x2, y2, p1x, p1y, lwd = 2.8)
+  segments(x2, y2, p2x, p2y, lwd = 2.8)
 }
 
-draw_line <- function(x1, y1, x2, y2) segments(x1, y1, x2, y2, lwd = 1.8)
+draw_line <- function(x1, y1, x2, y2) segments(x1, y1, x2, y2, lwd = 2.8)
 
 out <- file.path(out_dir, "cxr_noaf_fig1_flow.png")
 if (capabilities("cairo")) {

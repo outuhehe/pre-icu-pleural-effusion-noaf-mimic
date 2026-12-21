@@ -1,3 +1,9 @@
+## v1.11 - 2026-12-21
+
+- Synchronized the self-check figure fixes into the packaged scripts: `code/figures/make_noaf_flow.R`, `code/figures/make_noaf_forest.R` and `code/figures/make_noaf_subgroup_forest.R` now draw boxes, arrows and confidence intervals at lwd = 2.8 (about 2.1 pt); Figure 3 labels the eICU-CRD panel "External consistency analysis" and the age row "Excluding age 80 years or older"; Figure 3 and Figure S1 join 95% CI bounds with an en dash.
+- Aligned documentation and code comments with the term external consistency analysis and added script 221 to the README R execution order.
+- No analysis logic, cohort definition, estimate or expected aggregate CSV changed from v1.10.
+
 ## v1.10 - 2026-12-21
 
 - Synchronized `code/figures/make_noaf_forest.R` with the Figure 3 row label "Alternative 7-day NOAF definition".

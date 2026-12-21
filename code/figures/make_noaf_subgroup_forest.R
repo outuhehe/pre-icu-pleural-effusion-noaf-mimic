@@ -60,11 +60,11 @@ for (grp in groups) {
     text(evX, y, as.character(rows$events[i]), adj = c(0.5, 0.5), cex = 8.9 / 12)
     orv <- as.numeric(rows$OR[i]); lcl <- as.numeric(rows$LCL[i]); ucl <- as.numeric(rows$UCL[i])
     xl <- map_x(lcl); xu <- map_x(ucl); xp <- map_x(orv)
-    segments(xl, y, xu, y, lwd = 1.6)
-    segments(xl, y - 9, xl, y + 9, lwd = 1.6)
-    segments(xu, y - 9, xu, y + 9, lwd = 1.6)
-    rect(xp - 7, y - 7, xp + 7, y + 7, col = "black", border = "black")
-    txt <- sprintf("%.3f (%.3f-%.3f)", orv, lcl, ucl)
+    segments(xl, y, xu, y, lwd = 2.8)
+    segments(xl, y - 9, xl, y + 9, lwd = 2.8)
+    segments(xu, y - 9, xu, y + 9, lwd = 2.8)
+    rect(xp - 7, y - 7, xp + 7, y + 7, col = "black", border = "black", lwd = 2.8)
+    txt <- sprintf("%.3f (%.3f\u2013%.3f)", orv, lcl, ucl)
     text(orX, y, txt, adj = c(0.5, 0.5), cex = 8.9 / 12)
   }
 }

@@ -1,5 +1,5 @@
 -- 140_eicu_pleural_effusion_make30.sql
--- External-direction validation in eICU-CRD using ICD/clinical diagnosis of pleural effusion.
+-- External consistency analysis in eICU-CRD using ICD/clinical diagnosis of pleural effusion.
 -- Exposure is diagnosis-based, not chest radiograph. ASCII only.
 
 

@@ -1,5 +1,5 @@
 -- 196_eicu_noaf_gate.sql
--- eICU NOAF direction-validation analytic table (diagnosis-based pleural effusion).
+-- eICU NOAF external consistency analytic table (diagnosis-based pleural effusion).
 -- ASCII only.
 
 

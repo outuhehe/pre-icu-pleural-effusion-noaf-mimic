@@ -1,6 +1,6 @@
 # Analysis plan and reproduction map
 
-Version: 1.10 (2026-12-21)
+Version: 1.11 (2026-12-21)
 
 This document records the analysis plan implemented in this code package and maps
 each primary analysis, sensitivity analysis, table and figure to the script that
@@ -10,7 +10,7 @@ the package, not a separate statistical analysis plan.
 ## Study design
 
 - Design: retrospective cohort study using MIMIC-IV v3.1 with MIMIC-IV-Note v2.2
-  for the CT reports, and eICU-CRD v2.0 for direction validation.
+  for the CT reports, and eICU-CRD v2.0 for external consistency analysis.
 - MIMIC-IV unit of analysis: first ICU admission per adult subject.
 - Exposure: pleural effusion on the last chest CT report within 24 hours before
   ICU admission (both ends inclusive; reports with a CT time before ICU intime
@@ -20,7 +20,7 @@ the package, not a separate statistical analysis plan.
 - Sensitivity outcome: strict chart-based definition requiring a documented
   sinus rhythm before the first AF record and excluding AF as the first recorded
   ICU rhythm; 7-day outcome window and alternative 7-day NOAF definition.
-- Direction-validation cohort: eICU-CRD ICU stays with diagnosis-coded pleural
+- External consistency cohort: eICU-CRD ICU stays with diagnosis-coded pleural
   effusion exposure and the same NOAF outcome definition.
 
 ## Primary MIMIC-IV analysis
@@ -70,7 +70,7 @@ and 293 events remained.
 | Cause-specific Cox model for time to NOAF | code/R/220_noaf_extra_sens.R | out/cxr_220_noaf_cox.csv | Table S7 |
 | Exploratory age and valvular interaction | code/R/208_noaf_age_valve_sens.R | out/cxr_208_noaf_age_valve_interaction.csv | Results text |
 
-## eICU-CRD direction validation
+## eICU-CRD external consistency analysis
 
 | Step | Script | Main output | Manuscript item |
 | --- | --- | --- | --- |
@@ -91,6 +91,11 @@ hospital-clustered model uses 188 hospitals.
 | Figure 2 competing-risk cumulative incidence | outputs from code/R/204_noaf_fig3_cif.R | code/R/204_noaf_fig3_cif.R | out/cxr_noaf_fig3_cif.png |
 | Figure 3 forest plot | model and sensitivity CSVs | code/figures/make_noaf_forest.R | out/cxr_noaf_forest.png |
 | Figure S1 subgroup forest | out/cxr_205_noaf_subgroups.csv | code/figures/make_noaf_subgroup_forest.R | out/cxr_noaf_subgroup_forest.png |
+
+Figure 1, Figure 3 and Figure S1 draw boxes, arrows and confidence intervals
+at lwd = 2.8 (about 2.1 pt). Figure 3 labels the eICU-CRD panel as an external
+consistency analysis and uses an en dash for 95% CI bounds; Figure S1 uses the
+same CI bound separator.
 
 ## Analysis order
 

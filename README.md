@@ -1,12 +1,12 @@
 # Pre-ICU CT-Reported Pleural Effusion and New-Onset Atrial Fibrillation in Critically Ill Adults
 
-Extraction and analysis code for the article "Pre-ICU CT-Reported Pleural Effusion and New-Onset Atrial Fibrillation in Critically Ill Adults: A Retrospective Cohort Study". The study compared critically ill adults with and without pleural effusion on a chest CT report in the 24 hours before ICU admission. The primary outcome was new-onset atrial fibrillation during the ICU stay in MIMIC-IV; eICU-CRD provides a diagnosis-level direction validation. No raw patient records or clinical text are included. The manual override table contains only MIMIC stay_id keys and parser decisions. A holder of PhysioNet credentials can rebuild every reported number and CSV from local Parquet or CSV files of the two databases, read through in-process DuckDB. No database server, port or password is required.
+Extraction and analysis code for the article "Pre-ICU CT-Reported Pleural Effusion and New-Onset Atrial Fibrillation in Critically Ill Adults: A Retrospective Cohort Study". The study compared critically ill adults with and without pleural effusion on a chest CT report in the 24 hours before ICU admission. The primary outcome was new-onset atrial fibrillation during the ICU stay in MIMIC-IV; eICU-CRD supports a diagnosis-level external consistency analysis. No raw patient records or clinical text are included. The manual override table contains only MIMIC stay_id keys and parser decisions. A holder of PhysioNet credentials can rebuild every reported number and CSV from local Parquet or CSV files of the two databases, read through in-process DuckDB. No database server, port or password is required.
 
 The results are reported in the article and its Additional files. The analyses used MIMIC-IV 3.1 (with MIMIC-IV-Note 2.2) and eICU-CRD 2.0, available to credentialed researchers through PhysioNet. Derived concept tables come from MIT-LCP/mimic-code pinned to commit `a817804b714960e485d29e5507f06c7fddd76459` as recorded in docs/DERIVED_CONCEPTS.md and docs/VERSIONS.md. MIMIC-CXR metadata and CheXpert labels are not used.
 
 Target journal: BMC Cardiovascular Disorders
 
-Package version: 1.10 (2026-12-21)
+Package version: 1.11 (2026-12-21)
 
 ## Five-second reproducibility check
 
@@ -49,7 +49,7 @@ Package version: 1.10 (2026-12-21)
 | Folder or file | What it holds |
 |---|---|
 | root | four platform launchers, `run_noaf_config.ini.example`, `Dockerfile`, `README.md`, `ANALYSIS_PLAN.md`, `renv.lock`, `LICENSE`, `CITATION.cff`, `CHANGELOG.md`, `.gitignore`, `.github/workflows/ci.yml` |
-| `code/` | extraction and analysis scripts: master pipeline (`run_noaf_all.py`), SQL, R analysis, figure scripts, helper modules and tests | 16 DuckDB SQL scripts called by the pipeline: MIMIC-IV cohort and exposure chain, eICU-CRD direction-validation chain, flow counts, total source denominator and assertions |
+| `code/` | extraction and analysis scripts: master pipeline (`run_noaf_all.py`), SQL, R analysis, figure scripts, helper modules and tests | 16 DuckDB SQL scripts called by the pipeline: MIMIC-IV cohort and exposure chain, eICU-CRD external consistency analysis chain, flow counts, total source denominator and assertions |
 | `code/R/` | analysis scripts using MIMIC_PROJ/out paths with stopifnot checks, plus `noaf_cov_helpers.R` and `999_session_info.R` |
 | `code/figures/` | cross-platform base R scripts for Figure 1, Figure 3 and Figure S1 |
 | `code/tools/helpers/` | clause-level CT report parser and expected-output verifier |
@@ -72,7 +72,7 @@ Package version: 1.10 (2026-12-21)
 | `code/sql/142a_create_report_flags.sql`, `code/sql/142_ct_all_exposure.sql` | Load parser output and build the pre-ICU CT effusion exposure table |
 | `code/sql/143_ct_cohort_base.sql`, `code/sql/144_ct_cohort_outcomes.sql`, `code/sql/152_ct_pre_icu_aki.sql` | CT cohort base, ICU outcomes and pre-ICU AKI sensitivity flag |
 | `code/sql/192_ct_noaf_gate.sql`, `code/sql/206_noaf_cov_extra.sql`, `code/sql/215_noaf_cov_prior.sql`, `code/sql/217_noaf_flow_counts.sql` | NOAF analytic gate, extra and prior-admission covariates, flow counts including the 65,366-adult source denominator, and SQL assertions |
-| `code/sql/140_eicu_pleural_effusion_make30.sql`, `code/sql/196_eicu_noaf_gate.sql`, `code/sql/207_eicu_noaf_cov_extra.sql`, `code/sql/218_eicu_noaf_assert.sql` | eICU-CRD diagnosis-level direction-validation chain and assertions |
+| `code/sql/140_eicu_pleural_effusion_make30.sql`, `code/sql/196_eicu_noaf_gate.sql`, `code/sql/207_eicu_noaf_cov_extra.sql`, `code/sql/218_eicu_noaf_assert.sql` | eICU-CRD diagnosis-level external consistency analysis chain and assertions |
 | `code/tools/helpers/142_parse_ct_reports_v2.py` | Clause-level CT report parser with stable-wording handling and manual override fallback |
 | `code/tools/helpers/verify_expected_outputs.py` | Numeric comparison of generated `out/` CSVs with `expected_output/` (tolerance 1e-9, row order ignored) |
 | `code/R/noaf_cov_helpers.R` | Shared covariate derivations, logistic wrapper, E-value helper, SMD functions, cluster-robust SE helper and step-curve helper used across MIMIC-IV and eICU-CRD scripts |
@@ -229,7 +229,7 @@ in decimal arithmetic before export.
 ## R order
 
 Run R scripts in this order: 193, 194, 197, 198, 199, 200, 201, 202, 203, 204,
-205, 206, 208, 210, 214, 216, 220, then 999_session_info. Scripts that need shared
+205, 206, 208, 210, 214, 216, 220, 221, then 999_session_info. Scripts that need shared
 covariate derivations or E-values source noaf_cov_helpers.R. Then run
 code/figures/make_noaf_flow.R,
 code/figures/make_noaf_forest.R and code/figures/make_noaf_subgroup_forest.R. Note that

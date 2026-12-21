@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the accompanying manuscript and the source databases."
 type: software
 title: "Code package for: Pre-ICU CT-Reported Pleural Effusion and New-Onset Atrial Fibrillation in Critically Ill Adults: A Retrospective Cohort Study"
-version: "1.10"
+version: "1.11"
 date-released: "2026-12-21"
 license: MIT
 authors:

@@ -41,7 +41,7 @@ items <- list(
   list(type = "row", label = "Excluding CHF (index admission)", r = get_row(excl, "excl_chf")),
   list(type = "row", label = "Excluding malignancy (index admission)", r = get_row(excl, "excl_malignancy")),
   list(type = "row", label = "Excluding valvular disease (index admission)", r = get_row(sens208, "Excluding valvular disease")),
-  list(type = "row", label = "Excluding age >=80 years", r = get_row(sens208, "Excluding age >=80")),
+  list(type = "row", label = "Excluding age 80 years or older", r = get_row(sens208, "Excluding age >=80")),
   list(type = "row", label = "Age as restricted cubic spline", r = get_row(sens208, "Age modeled as restricted cubic spline")),
   list(type = "row", label = "Excluding pre-ICU AKI", r = get_row(mimic, "excl_pre_icu_aki")),
   list(type = "row", label = "AF diagnosis code (current admission)", r = get_row(mimic, "af_icd_current")),
@@ -49,7 +49,7 @@ items <- list(
   list(type = "row", label = "AF or atrial flutter as outcome", r = get_row(mimic, "af_or_flutter")),
   list(type = "row", label = "Including ESRD or pre-ICU RRT", r = get_row(mimic, "incl_esrd")),
   list(type = "group", text = "eICU-CRD"),
-  list(type = "sub", text = "Direction validation"),
+  list(type = "sub", text = "External consistency analysis"),
   list(type = "row", label = "Adjusted model", r = get_row(eicu, "adjusted"))
 )
 
@@ -91,11 +91,11 @@ for (it in items) {
     orv <- as.numeric(r$OR); lcl <- as.numeric(r$LCL); ucl <- as.numeric(r$UCL)
     text(labelX, y, it$label, adj = c(0, 0.5), cex = 8.7 / 12, font = 1)
     xl <- map_x(lcl); xu <- map_x(ucl); xp <- map_x(orv)
-    segments(xl, y, xu, y, lwd = 1.6)
-    segments(xl, y - 9, xl, y + 9, lwd = 1.6)
-    segments(xu, y - 9, xu, y + 9, lwd = 1.6)
-    rect(xp - 7, y - 7, xp + 7, y + 7, col = "black", border = "black")
-    txt <- sprintf("%.3f (%.3f-%.3f)", orv, lcl, ucl)
+    segments(xl, y, xu, y, lwd = 2.8)
+    segments(xl, y - 9, xl, y + 9, lwd = 2.8)
+    segments(xu, y - 9, xu, y + 9, lwd = 2.8)
+    rect(xp - 7, y - 7, xp + 7, y + 7, col = "black", border = "black", lwd = 2.8)
+    txt <- sprintf("%.3f (%.3f\u2013%.3f)", orv, lcl, ucl)
     text(orX + orW / 2, y, txt, adj = c(0.5, 0.5), cex = 8.8 / 12)
   }
 }
