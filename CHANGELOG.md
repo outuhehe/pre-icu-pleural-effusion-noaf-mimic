@@ -1,3 +1,66 @@
+## v1.10 - 2026-12-21
+
+- Synchronized `code/figures/make_noaf_forest.R` with the Figure 3 row label "Alternative 7-day NOAF definition".
+- Fixed Figure 2 so the number-at-risk table columns align with the 0, 2, 7 and 14 day axis ticks by sharing gtable column widths between the two panels; no new R package dependency was added.
+- Regenerated submission Figure 2 and Figure 3; all analysis numbers and expected outputs are unchanged.
+
+## v1.9 - 2026-12-20
+
+- Restored the primary MIMIC-IV NOAF outcome to the broad chart-based
+  definition: first charted AF during the ICU stay after exclusion of prior AF
+  (4,791 patients; 686 events; complete covariates 4,787 patients and 685
+  events; adjusted OR 1.92, 95% CI 1.59-2.31, P < 0.001).
+- Kept the strict chart-based definition (documented sinus rhythm before the
+  first AF record; first ICU rhythm not AF) as a sensitivity analysis
+  (4,462 patients; 293 events; adjusted OR 1.51, 95% CI 1.16-1.97, P = 0.002),
+  together with the 7-day outcome-window analysis (4,787 patients; 663 events;
+  adjusted OR 1.95, 95% CI 1.61-2.35) and the alternative 7-day NOAF definition
+  (4,672 patients; 581 events; adjusted OR 1.90, 95% CI 1.56-2.32).
+- Updated `code/sql/192_ct_noaf_gate.sql`, `code/R/194_ct_noaf_models.R`,
+  analysis scripts, flow counts, figures and all 30 expected aggregate CSV
+  outputs.
+- Updated the English and Chinese manuscripts, Tables 1-4 and footnotes,
+  Additional file 3 Tables S1-S7, Cover letter, RECORD checklist and figure
+  legends to the v1.9 primary definition and numbers.
+
+## v1.8 - 2026-12-20
+
+- Added the alternative 7-day (168 h) NOAF definition sensitivity analysis in
+  `code/R/221_noaf_altdef_7d.R` and `expected_output/cxr_221_noaf_altdef_7d.csv`.
+  Prior AF/flutter is excluded using previous-admission ICD codes plus
+  AF/flutter rhythm records before ICU intime in the same ICU stay; current
+  admission ICD diagnoses are not used. Patients without any rhythm record in
+  the 7-day window are excluded (n = 4,672; 581 events; adjusted OR 1.90,
+  95% CI 1.56-2.32; P < 0.001). The primary strict analysis is unchanged.
+- Extended `code/sql/192_ct_noaf_gate.sql` with `pre_icu_af_rhythm`,
+  `prior_af_alt`, `rhythm_any_7d` and `af_alt_7d` fields.
+- Updated Table 4, Methods, Results, table footnotes, Figure 3 and Additional
+  file 3 Table S1 in the English and Chinese manuscripts.
+- Updated expected_output to 30 aggregate CSV files, synchronized tests and
+  documentation, and rebuilt the code package as v1.8.
+
+## v1.7 - 2026-12-20
+
+- Added a 7-day (168 h) NOAF outcome-window sensitivity analysis to
+  `code/R/194_ct_noaf_models.R` (n = 4,462; 271 events; adjusted OR 1.55,
+  95% CI 1.18-2.04; P = 0.002).
+- Added the 7-day row to Table 1 and Table 4 in the English and Chinese
+  manuscripts and to the Figure 3 forest plot; updated the Methods, Results,
+  table footnotes and Additional file 3 Table S1.
+- Updated expected_output, results and the submission Figure 3, and rebuilt
+  the code package as v1.7.
+
+## v1.6 - 2026-12-20
+
+- Switched the primary MIMIC-IV NOAF definition to the strict chart-based
+  definition: excluded AF as the first recorded ICU rhythm and required a
+  documented sinus rhythm before the first AF record.
+- Updated 192 SQL gates, all dependent R scripts, flow counts, Figure 1,
+  subgroup and sensitivity outputs, and all 29 expected CSV files.
+- Updated the English manuscript, Chinese manuscript, Additional file 3, cover
+  letter, figures and internal analysis documentation to the strict primary
+  cohort (4,465 patients; 293 events; complete-covariate n = 4,462).
+
 # Changelog
 
 ## v1.5 - 2026-12-20

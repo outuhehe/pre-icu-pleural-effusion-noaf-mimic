@@ -13,6 +13,7 @@ after24 <- rd("cxr_201_noaf_after24.csv")
 early24 <- rd("cxr_202_noaf_early24.csv")
 sens208 <- rd("cxr_208_noaf_age_valve_sens.csv")
 prior <- rd("cxr_215_noaf_prior_comorb_model.csv")
+altdef <- rd("cxr_221_noaf_altdef_7d.csv")
 
 get_row <- function(src, key) {
   hit <- rep(FALSE, nrow(src))
@@ -31,10 +32,12 @@ items <- list(
   list(type = "sub", text = "Timing of NOAF"),
   list(type = "row", label = "NOAF within 24 h", r = get_row(early24, "noaf_24h_adjusted")),
   list(type = "row", label = "NOAF within 48 h", r = get_row(mimic, "noaf_48h")),
+  list(type = "row", label = "NOAF within 7 days", r = get_row(mimic, "noaf_7d")),
   list(type = "row", label = "NOAF after 24 h", r = get_row(after24, "noaf_after24_los24")),
   list(type = "sub", text = "Sensitivity analyses"),
   list(type = "row", label = "Prior-admission-only comorbidities", r = get_row(prior, "Prior-admission-only comorbidities")),
   list(type = "row", label = "Strict-positive exposure", r = get_row(mimic, "strict_positive")),
+  list(type = "row", label = "Alternative 7-day NOAF definition", r = get_row(altdef, "alt_noaf_def_7d")),
   list(type = "row", label = "Excluding CHF (index admission)", r = get_row(excl, "excl_chf")),
   list(type = "row", label = "Excluding malignancy (index admission)", r = get_row(excl, "excl_malignancy")),
   list(type = "row", label = "Excluding valvular disease (index admission)", r = get_row(sens208, "Excluding valvular disease")),
@@ -50,7 +53,7 @@ items <- list(
   list(type = "row", label = "Adjusted model", r = get_row(eicu, "adjusted"))
 )
 
-W <- 2126; H <- 1880; RES <- 300
+W <- 2126; H <- 1980; RES <- 300
 out <- file.path(out_dir, "cxr_noaf_forest.png")
 if (capabilities("cairo")) {
   png(out, width = W, height = H, res = RES, type = "cairo", bg = "white")

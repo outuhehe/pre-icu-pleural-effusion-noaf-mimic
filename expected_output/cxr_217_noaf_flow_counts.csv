@@ -1,6 +1,5 @@
 key,value
 analytic_n,4787
-first_icu_adult_n,65366
 complete_exposed_events,309
 complete_exposed_n,1253
 complete_noaf_events,685
@@ -12,6 +11,7 @@ excluded_missing_cov_n,4
 excluded_prior_af_n,282
 exposed_events,310
 exposed_n,1254
+first_icu_adult_n,65366
 gate_n,5073
 no_prior_af_n,4791
 total_noaf_events,686

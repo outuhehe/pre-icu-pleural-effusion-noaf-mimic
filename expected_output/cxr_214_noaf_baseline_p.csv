@@ -18,6 +18,7 @@
 17,"NOAF during ICU","<0.001","Table1"
 18,"NOAF within 24 h","<0.001","Table1"
 19,"NOAF within 48 h","<0.001","Table1"
+20,"NOAF within 7 days","<0.001","Table1"
 1,"Age, years","<0.001","Table5"
 2,"Female","0.001","Table5"
 3,"Race/ethnicity: White","0.346","Table5"

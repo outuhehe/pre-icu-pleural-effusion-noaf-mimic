@@ -1,6 +1,6 @@
 # Analysis plan and reproduction map
 
-Version: 1.5 (2026-12-20)
+Version: 1.10 (2026-12-21)
 
 This document records the analysis plan implemented in this code package and maps
 each primary analysis, sensitivity analysis, table and figure to the script that
@@ -15,8 +15,11 @@ the package, not a separate statistical analysis plan.
 - Exposure: pleural effusion on the last chest CT report within 24 hours before
   ICU admission (both ends inclusive; reports with a CT time before ICU intime
   minus 24 hours or after ICU intime are excluded).
-- Primary outcome: first documented new-onset atrial fibrillation (NOAF) during
-  the ICU stay among patients without prior atrial fibrillation.
+- Primary outcome: first charted new-onset atrial fibrillation (NOAF) during the
+  ICU stay among patients without prior atrial fibrillation.
+- Sensitivity outcome: strict chart-based definition requiring a documented
+  sinus rhythm before the first AF record and excluding AF as the first recorded
+  ICU rhythm; 7-day outcome window and alternative 7-day NOAF definition.
 - Direction-validation cohort: eICU-CRD ICU stays with diagnosis-coded pleural
   effusion exposure and the same NOAF outcome definition.
 
@@ -34,19 +37,25 @@ the package, not a separate statistical analysis plan.
 | Missing-data comparison | code/R/203_noaf_missing_tables.R, code/R/214_noaf_baseline_pvalues.R | out/cxr_203_noaf_included_excluded.csv, out/cxr_214_noaf_baseline_p.csv | Table S3 |
 | Infection exclusion and cause-specific Cox model | code/R/220_noaf_extra_sens.R | out/cxr_220_noaf_infection_sens.csv, out/cxr_220_noaf_cox.csv | Table 4; Table S7 |
 
-Final MIMIC-IV analytic cohort: 4,787 patients, 685 NOAF events. Flow counts are
-read from out/cxr_217_noaf_flow_counts.csv; the main flow is 65,366 adult first
-ICU admissions screened, 5,187 (7.9%) with a qualifying CT, 114 excluded for
-ESRD or pre-ICU RRT, 5,073 eligible, 282 excluded for prior AF, 4,791 without
-prior AF, 4 excluded for missing covariates, and 4,787 analytic patients.
+Final MIMIC-IV analytic cohort: 4,791 patients, 686 NOAF events; complete
+covariates 4,787 patients, 685 events. Flow counts are read from
+out/cxr_217_noaf_flow_counts.csv; the main flow is 65,366 adult first ICU
+admissions screened, 5,187 (7.9%) with a qualifying CT, 114 excluded for ESRD
+or pre-ICU RRT, 5,073 eligible, 282 excluded for prior AF, 4,791 without prior
+AF, and 4 patients excluded for missing covariates, leaving 4,787 analytic
+patients. Under the strict chart-based sensitivity definition, 4,462 patients
+and 293 events remained.
 
 ## Sensitivity analyses
 
 | Analysis | Script | Main output | Manuscript item |
 | --- | --- | --- | --- |
 | Strict-positive CT exposure | code/R/194_ct_noaf_models.R | out/cxr_194_ct_noaf_models.csv | Table 4 |
+| Strict chart-based NOAF definition (preceding sinus rhythm; first ICU rhythm not AF) | code/R/194_ct_noaf_models.R | out/cxr_194_ct_noaf_models.csv | Table 4 |
 | NOAF within 24 hours | code/R/202_noaf_early24.R | out/cxr_202_noaf_early24.csv | Table 4 |
 | NOAF within 48 hours | code/R/194_ct_noaf_models.R | out/cxr_194_ct_noaf_models.csv | Table 4 |
+| NOAF within 7 days (168 hours) | code/R/194_ct_noaf_models.R | out/cxr_194_ct_noaf_models.csv | Table 4 |
+| Alternative NOAF definition, 7-day window (previous-admission AF/flutter ICD plus pre-ICU AF/flutter rhythm records; exclude no rhythm record in window) | code/R/221_noaf_altdef_7d.R | out/cxr_221_noaf_altdef_7d.csv | Table 4 |
 | NOAF after 24 hours | code/R/201_noaf_after24.R | out/cxr_201_noaf_after24.csv | Table 4 |
 | Prior-admission-only comorbidities | code/sql/215_noaf_cov_prior.sql, code/R/206_noaf_cov_models.R | out/cxr_215_noaf_prior_comorb_model.csv | Table 4 |
 | Excluding CHF or malignancy recorded during the index admission | code/R/200_noaf_excl_chf.R | out/cxr_200_noaf_excl_comorb.csv | Table 4 |
@@ -95,15 +104,15 @@ The master runner implements the following order:
 2. MIMIC-IV CSV exports with explicit column lists and full-column ORDER BY.
 3. eICU-CRD SQL chain: 140, 196, 207, 218, then the two eICU CSV exports.
 4. R analysis scripts: 193, 194, 197, 198, 199, 200, 201, 202, 203, 204, 205,
-   206, 208, 210, 214, 216, 220, then 999_session_info.
+   206, 208, 210, 214, 216, 220, 221, then 999_session_info.
 5. R figure scripts: make_noaf_flow.R, make_noaf_forest.R,
    make_noaf_subgroup_forest.R.
-6. Automatic comparison of all 29 aggregate expected CSV files in out/ against
+6. Automatic comparison of all 30 aggregate expected CSV files in out/ against
    expected_output/ by code/tools/helpers/verify_expected_outputs.py.
 
 ## Verification and revision notes
 
-- The verifier requires all 29 aggregate expected files, ignores row order and compares
+- The verifier requires all 30 aggregate expected files, ignores row order and compares
   numeric values with tolerance 1e-9; any mismatch makes the run exit non-zero.
 - The analysis code was corrected during peer-review preparation; the corrected
   values are the values shipped in expected_output/. The version-level change

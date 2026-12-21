@@ -44,7 +44,7 @@ current_af_icd AS (
 ),
 af_chart AS (
   SELECT b.stay_id,
-         max(CASE WHEN trim(ce.value) = 'AF (Atrial Fibrillation)' THEN 1 ELSE 0 END) AS af_icu,
+         max(CASE WHEN trim(ce.value) = 'AF (Atrial Fibrillation)' THEN 1 ELSE 0 END) AS af_any_icu,
          max(CASE WHEN trim(ce.value) IN ('AF (Atrial Fibrillation)','A Flut (Atrial Flutter)') THEN 1 ELSE 0 END) AS af_flutter_icu,
          min(CASE WHEN trim(ce.value) = 'AF (Atrial Fibrillation)' THEN ce.charttime ELSE NULL END) AS af_first_time
   FROM base b
@@ -53,12 +53,61 @@ af_chart AS (
     AND ce.charttime >= b.intime
     AND ce.charttime <= b.outtime
   GROUP BY b.stay_id
+),
+af_strict_chart AS (
+  SELECT a.stay_id,
+         max(CASE WHEN trim(ce.value) = 'SR (Sinus Rhythm)'
+                   AND ce.charttime < a.af_first_time THEN 1 ELSE 0 END) AS sr_before_af,
+         CASE WHEN min(CASE WHEN trim(ce.value) = 'AF (Atrial Fibrillation)'
+                             THEN ce.charttime ELSE NULL END) = min(ce.charttime)
+              THEN 1 ELSE 0 END AS first_rhythm_af
+  FROM af_chart a
+  JOIN mimiciv_icu.chartevents ce ON ce.stay_id = a.stay_id
+  WHERE ce.itemid = 220048
+    AND ce.charttime >= (SELECT intime FROM base WHERE base.stay_id = a.stay_id)
+    AND ce.charttime <= (SELECT outtime FROM base WHERE base.stay_id = a.stay_id)
+  GROUP BY a.stay_id
+),
+pre_icu_af_rhythm AS (
+  SELECT b.stay_id,
+         max(CASE WHEN trim(ce.value) IN ('AF (Atrial Fibrillation)', 'A Flut (Atrial Flutter)')
+                  THEN 1 ELSE 0 END) AS pre_icu_af_rhythm
+  FROM base b
+  JOIN mimiciv_icu.chartevents ce ON ce.stay_id = b.stay_id
+  WHERE ce.itemid = 220048
+    AND ce.charttime < b.intime
+  GROUP BY b.stay_id
+),
+af_alt_7d AS (
+  SELECT b.stay_id,
+         max(CASE WHEN ce.itemid = 220048 THEN 1 ELSE 0 END) AS rhythm_any_7d,
+         min(CASE WHEN trim(ce.value) = 'AF (Atrial Fibrillation)'
+                  THEN ce.charttime ELSE NULL END) AS af_first_7d
+  FROM base b
+  JOIN mimiciv_icu.chartevents ce ON ce.stay_id = b.stay_id
+  WHERE ce.itemid = 220048
+    AND ce.charttime >= b.intime
+    AND ce.charttime <= LEAST(b.outtime, b.intime + INTERVAL 7 DAY)
+  GROUP BY b.stay_id
 )
 SELECT b.*,
        coalesce(p.prior_af, 0) AS prior_af,
+       coalesce(pre.pre_icu_af_rhythm, 0) AS pre_icu_af_rhythm,
+       CASE WHEN coalesce(p.prior_af, 0) = 1
+                  OR coalesce(pre.pre_icu_af_rhythm, 0) = 1
+            THEN 1 ELSE 0 END AS prior_af_alt,
        coalesce(c.af_icd_current, 0) AS af_icd_current,
-       coalesce(a.af_icu, 0) AS af_icu,
+       coalesce(a.af_any_icu, 0) AS af_any_icu,
+       coalesce(a.af_any_icu, 0) AS af_icu,
        coalesce(a.af_flutter_icu, 0) AS af_flutter_icu,
+       coalesce(s.sr_before_af, 0) AS sr_before_af,
+       coalesce(s.first_rhythm_af, 0) AS first_rhythm_af,
+       coalesce(a7.rhythm_any_7d, 0) AS rhythm_any_7d,
+       CASE WHEN a7.af_first_7d IS NOT NULL THEN 1 ELSE 0 END AS af_alt_7d,
+       CASE WHEN a.af_first_time IS NOT NULL
+                 AND coalesce(s.first_rhythm_af, 0) = 0
+                 AND coalesce(s.sr_before_af, 0) = 1
+            THEN 1 ELSE 0 END AS af_strict,
        a.af_first_time,
        CASE WHEN a.af_first_time IS NOT NULL
             THEN CAST(CASE WHEN date_diff('microsecond', b.intime, a.af_first_time) >= 0 THEN FLOOR((date_diff('microsecond', b.intime, a.af_first_time) + 18000000) / 36000000.0) ELSE -FLOOR((-date_diff('microsecond', b.intime, a.af_first_time) + 18000000) / 36000000.0) END AS BIGINT) * CAST('0.01' AS DECIMAL(18,2))
@@ -67,8 +116,11 @@ SELECT b.*,
              AND b.outtime >= b.intime + interval '24 hours' THEN 1 ELSE 0 END AS los_ge24
 FROM base b
 LEFT JOIN prior_af p ON p.stay_id = b.stay_id
+LEFT JOIN pre_icu_af_rhythm pre ON pre.stay_id = b.stay_id
 LEFT JOIN current_af_icd c ON c.stay_id = b.stay_id
-LEFT JOIN af_chart a ON a.stay_id = b.stay_id;
+LEFT JOIN af_chart a ON a.stay_id = b.stay_id
+LEFT JOIN af_strict_chart s ON s.stay_id = b.stay_id
+LEFT JOIN af_alt_7d a7 ON a7.stay_id = b.stay_id;
 
 CREATE UNIQUE INDEX ct_noaf_gate_incl_esrd_stay_idx ON work_cxr.ct_noaf_gate_incl_esrd (stay_id);
 
@@ -100,3 +152,8 @@ SELECT count(*) FILTER (WHERE af_first_time IS NOT NULL) AS af_time_n,
        max(af_hours_from_intime) AS max_hr
 FROM work_cxr.ct_noaf_gate
 WHERE prior_af = 0 AND af_icu = 1;
+
+SELECT count(*) FILTER (WHERE pre_icu_af_rhythm = 1) AS pre_icu_af_rhythm_n,
+       count(*) FILTER (WHERE prior_af_alt = 0 AND rhythm_any_7d = 1) AS alt_eligible_n,
+       count(*) FILTER (WHERE prior_af_alt = 0 AND rhythm_any_7d = 1 AND af_alt_7d = 1) AS alt_events_n
+FROM work_cxr.ct_noaf_gate;

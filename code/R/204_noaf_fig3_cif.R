@@ -67,7 +67,7 @@ write.csv(risk, file.path(OUT_DIR, "cxr_204_noaf_cif_risk.csv"), row.names = FAL
 
 p_lab <- if (gray_p < 0.001) "Gray's test P < 0.001" else paste0("Gray's test P = ", formatC(gray_p, format = "f", digits = 3))
 
-risk$hjust <- ifelse(risk$time == 0, 0, ifelse(risk$time == 14, 1, 0.5))
+risk$hjust <- 0.5
 
 p1 <- ggplot(curves, aes(x = time, y = est * 100, linetype = group)) +
   geom_step(aes(linetype = group), linewidth = 0.8, color = "black") +
@@ -99,20 +99,27 @@ p2 <- ggplot(risk, aes(x = time, y = group_label, label = n)) +
   scale_x_continuous(limits = c(0, 14), breaks = c(0, 2, 7, 14),
                      expand = expansion(mult = c(0.01, 0.03))) +
   coord_cartesian(clip = "off") +
-  labs(x = NULL, y = "Number at risk") +
+  labs(x = NULL, y = NULL) +
+  ggtitle("Number at risk") +
+  coord_cartesian(clip = "off") +
   theme_classic(base_size = 11) +
   theme(
+    plot.title = element_text(color = "black", size = 11, hjust = 0),
     axis.line = element_blank(),
     axis.ticks = element_blank(),
     axis.text.x = element_blank(),
     axis.text.y = element_text(color = "black", size = 10, margin = margin(r = 12)),
-    axis.title.y = element_text(color = "black", size = 11, angle = 0,
-                                hjust = 1.08, vjust = 1.0),
+    axis.title.y = element_blank(),
     axis.title.x = element_blank(),
     plot.margin = margin(0, 26, 10, 12)
   )
 
-g <- arrangeGrob(p1, p2, ncol = 1, heights = c(4.6, 0.9))
+g1 <- ggplotGrob(p1)
+g2 <- ggplotGrob(p2)
+common_widths <- unit.pmax(g1$widths, g2$widths)
+g1$widths <- common_widths
+g2$widths <- common_widths
+g <- arrangeGrob(g1, g2, ncol = 1, heights = c(4.6, 0.9))
 out <- file.path(OUT_DIR, "cxr_noaf_fig3_cif.png")
 if (capabilities("cairo")) {
   png(out, width = 2126, height = 2025, res = 300, type = "cairo", bg = "white")

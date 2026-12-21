@@ -42,6 +42,7 @@ d$sofa <- as.numeric(d$sofa)
 d$age <- as.numeric(d$age)
 d$noaf_24h <- as.integer(d$af_icu == 1 & !is.na(d$af_hours_from_intime) & d$af_hours_from_intime <= 24)
 d$noaf_48h <- as.integer(d$af_icu == 1 & d$af_hours_from_intime <= 48)
+d$noaf_7d <- as.integer(d$af_icu == 1 & d$af_hours_from_intime <= 168)
 vars <- c("af_icu", "ct_effusion_pos", "age", "female", "race4", "apsiii",
           "sofa", "scr_baseline", "admission_type", "first_careunit")
 d <- d[complete.cases(d[, vars, drop = FALSE]), , drop = FALSE]
@@ -67,7 +68,8 @@ p1 <- c(fmt(p_cont(g0$age, g1$age)),
         fmt(p_cont(g0$scr_baseline, g1$scr_baseline)),
         fmt(p_bin(g0$af_icu, g1$af_icu)),
         fmt(p_bin(g0$noaf_24h, g1$noaf_24h)),
-        fmt(p_bin(g0$noaf_48h, g1$noaf_48h)))
+        fmt(p_bin(g0$noaf_48h, g1$noaf_48h)),
+        fmt(p_bin(g0$noaf_7d, g1$noaf_7d)))
 t1 <- data.frame(idx = seq_along(p1), label = NA_character_, p = p1,
                  table = "Table1", stringsAsFactors = FALSE)
 t1$label <- read.csv(file.path(OUT_DIR, "cxr_193_noaf_table1.csv"),

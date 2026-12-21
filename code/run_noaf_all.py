@@ -68,6 +68,7 @@ PACKAGE_REQUIRED_FILES = [
     "code/R/194_ct_noaf_models.R",
     "code/R/210_eicu_hospital_sens.R",
     "code/R/220_noaf_extra_sens.R",
+    "code/R/221_noaf_altdef_7d.R",
     "code/figures/make_noaf_flow.R",
     "code/tools/helpers/142_parse_ct_reports_v2.py",
     "code/tools/helpers/verify_expected_outputs.py",
@@ -548,6 +549,8 @@ class Runner:
             "analytic_n": 4787,
             "exposed_n": 1254,
             "exposed_events": 310,
+            "unexposed_n": 3537,
+            "unexposed_events": 376,
             "total_noaf_events": 686,
         }
         for key, want in expected.items():
@@ -872,6 +875,7 @@ class Runner:
             ("214_noaf_baseline_pvalues.R", "r_214_p"),
             ("216_noaf_timing.R", "r_216_timing"),
             ("220_noaf_extra_sens.R", "r_220_extra_sens"),
+            ("221_noaf_altdef_7d.R", "r_221_altdef_7d"),
             ("999_session_info.R", "r_999_session_info"),
         ]
         for fname, tag in r_order:

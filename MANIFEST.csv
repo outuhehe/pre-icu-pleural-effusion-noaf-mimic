@@ -24,6 +24,7 @@ code/R,210_eicu_hospital_sens.R,R analysis script or shared covariate helper
 code/R,214_noaf_baseline_pvalues.R,R analysis script or shared covariate helper
 code/R,216_noaf_timing.R,R analysis script or shared covariate helper
 code/R,220_noaf_extra_sens.R,R analysis script or shared covariate helper
+code/R,221_noaf_altdef_7d.R,R analysis script or shared covariate helper
 code/R,999_session_info.R,R analysis script or shared covariate helper
 code/R,noaf_cov_helpers.R,R analysis script or shared covariate helper
 code/figures,make_noaf_flow.R,Base R figure script
@@ -87,6 +88,7 @@ expected_output,cxr_216_noaf_timing.csv,Expected aggregate CSV output from the f
 expected_output,cxr_217_noaf_flow_counts.csv,Expected aggregate CSV output from the final run
 expected_output,cxr_220_noaf_cox.csv,Expected aggregate CSV output from the final run
 expected_output,cxr_220_noaf_infection_sens.csv,Expected aggregate CSV output from the final run
+expected_output,cxr_221_noaf_altdef_7d.csv,Expected aggregate CSV output from the final run
 root,renv.lock,"Repository entry file, documentation or launcher"
 root,run_noaf_all.cmd,"Repository entry file, documentation or launcher"
 root,run_noaf_all.ps1,"Repository entry file, documentation or launcher"

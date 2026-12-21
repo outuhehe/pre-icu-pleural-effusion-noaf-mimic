@@ -190,11 +190,16 @@ exp_group[1:685] <- rbinom(685, 1, 0.60)
 exp_group[686:4787] <- rbinom(4787 - 685, 1, 0.24)
 exp_group[4788:4791] <- rbinom(4, 1, 0.50)
 age <- round(rnorm(n_all, 65, 10), 1)
-age[4788:4791] <- NA
+age[c(685L, 4463L, 4464L, 4791L)] <- NA
+first_rhythm_af <- as.integer(stay_id >= 4466L)
+af_strict <- integer(n_all)
+af_strict[1:293] <- 1L
 gate <- data.frame(
   stay_id = stay_id,
   ct_effusion_pos = exp_group,
   af_icu = af_icu,
+  af_strict = af_strict,
+  first_rhythm_af = first_rhythm_af,
   prior_af = 0L,
   age = age,
   gender = sample(c("F", "M"), n_all, replace = TRUE),
@@ -233,14 +238,14 @@ check("194 script runs end to end on synthetic data",
 if (file.exists(models_csv)) {
   m <- read.csv(models_csv, stringsAsFactors = FALSE)
   adj <- m[m$model == "adjusted", , drop = FALSE]
-  check("194 synthetic output has 11 models and expected adjusted counts",
-        nrow(m) == 11L && nrow(adj) == 1L && adj$n == 4787L && adj$events == 685L,
+  check("194 synthetic output has 13 models and expected adjusted counts",
+        nrow(m) == 13L && nrow(adj) == 1L && adj$n == 4787L && adj$events == 685L,
         sprintf("models=%d n=%d events=%d", nrow(m), adj$n, adj$events))
   check("194 synthetic adjusted association recovers planted direction",
         nrow(adj) == 1L && adj$OR > 1 && adj$LCL > 1,
         sprintf("OR=%.3f (%.3f-%.3f)", adj$OR, adj$LCL, adj$UCL))
 } else {
-  check("194 synthetic output has 11 models and expected adjusted counts", FALSE, "missing CSV")
+  check("194 synthetic output has 13 models and expected adjusted counts", FALSE, "missing CSV")
   check("194 synthetic adjusted association recovers planted direction", FALSE, "missing CSV")
 }
 unlink(tmp, recursive = TRUE)
